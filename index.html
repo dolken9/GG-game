@@ -161,7 +161,7 @@ const GIRLS=[
   {hair:'#3a2214',style:'bun',h:26,shirt:'#4fa3ff',skirt:'#4fa3ff',skin:'#e8b48e'},
 ].map(g=>({...g,pants:g.skin}));
 const SOLDIER={hair:'#3a2a1a',style:'short',h:29,shirt:'#5a6150',ls:1,pants:'#4a5040',hat:'helmet',helm:'#3a3f32',shoes:'#1a1a1a'};
-function thug(){const c=pick(['#2b2b2b','#3a3f8f','#1f5a3a','#6b1f2b','#444']);return{hair:pick(['#1a1410','#3a2a1a','#6b4423','#c9a24a']),style:pick(['short','buzz','bald']),h:26+Math.floor(Math.random()*6),shirt:c,ls:1,stripe:'#ddd',pants:c,skin:pick(SKINS),cap:Math.random()<.4?'#111':null,shades:Math.random()<.3}}
+function thug(){const c=pick(['#1b1b1f','#1f2f6b','#1f5a3a','#8a1c24','#3a3a42','#2f6fd6']);return{hair:pick(['#1a1410','#3a2a1a','#6b4423','#c9a24a']),style:pick(['short','buzz','bald']),h:26+Math.floor(Math.random()*6),shirt:c,ls:1,track:1,pants:c,skin:pick(SKINS),cap:Math.random()<.4?'#111':null,shades:Math.random()<.3}}
 
 function drawPerson(p,x,y,o={}){
   const t=o.t||0,s=o.s||1,d=clamp(Math.round(o.dir||0),-1,1);
@@ -175,6 +175,7 @@ function drawPerson(p,x,y,o={}){
   const wk=o.walk?Math.sin(t*14):0,l1=wk>.3?1:0,l2=wk<-.3?1:0,lx1=-tw/2+1,lx2=tw/2-4;
   R(lx1,-lh,3,lh-l1,pa);R(lx2,-lh,3,lh-l2,pa);R(lx1,-2-l1,3,2,shoe);R(lx2,-2-l2,3,2,shoe);
   if(p.camo){R(lx1+1,-lh+2,1,2,'#3a4626');R(lx2,-lh+4,2,1,'#6b7a45')}
+  if(p.track){R(lx1,-lh,1,lh-2-l1,'#fff');R(lx2+2,-lh,1,lh-2-l2,'#fff')}
   if(p.skirt)R(-tw/2-1,-lh,tw+2,Math.ceil(lh*.55),p.skirt);
   if(p.style==='long')R(-4,hy+1,9,11,hc);
   R(-tw/2,ty,tw,th,sh);
@@ -188,6 +189,7 @@ function drawPerson(p,x,y,o={}){
     if(up){R(ax,ty-th+3,aw,th,armC);R(ax,ty-th+1,aw,2,sk);R(ax,ty,aw,3,o.poncho?'#e8463a':sh)}
     else{R(ax,ty,aw,th,armC);R(ax,ty,aw,3,o.poncho?'#e8463a':sh);R(ax,ty+th-1,aw,2,sk);if(p.tat){R(ax+(aw>2?1:0),ty+4,1,2,'#26315e');R(ax+aw-1,ty+7,1,1,'#26315e');R(ax,ty+8,1,1,'#26315e')}}};
   arm(ax1,!!o.cheer);arm(ax2,!!(o.cheer||o.wave));
+  if(p.track){R(ax1,o.cheer?ty-th+3:ty,1,th,'#fff');R(ax2+aw-1,(o.cheer||o.wave)?ty-th+3:ty,1,th,'#fff');R(-1,ty,2,th,'#ffffff55')}
   if(o.patch==='se'){R(ax1,ty+1,aw,2,'#006aa7');R(ax1+1,ty+1,1,2,'#fecc00')}
   if(o.patch==='ru'){R(ax1,ty+1,aw,1,'#f4f4f4');R(ax1,ty+2,aw,1,'#0039a6');R(ax1,ty+3,aw,1,'#d52b1e')}
   R(-1,ty-1,3,1,sk);R(-3,hy,7,7,sk);
@@ -230,7 +232,8 @@ const BC=['#b5654a','#d8c7a0','#9aa3ad','#d9b85c','#c98a6a','#e6dccb'];
 function orebro(off,base,hz=.35){const HZ='#c9dff0',c=x=>mix(x,HZ,hz),gl=c('#6f8fa8');
   ctx.save();ctx.translate(-Math.round(off),0);
   for(let i=0;i<26;i++){const x=i*27-10,hh=16+((i*53)%34);if(i===3||i===9||i===14)continue;const col=c(BC[i%6]);R(x,base-hh,24,hh,col);R(x,base-hh,24,2,c('#5a4a44'));winGrid(x,base-hh+2,24,hh-2,i,gl,6,7)}
-  let sx=92;const sv=c('#e9e5dc');R(sx-3,base-56,6,56,sv);R(sx-5,base-6,10,6,sv);ell(sx,base-60,24,7,sv);R(sx-24,base-61,48,3,c('#3d4a5a'));ell(sx,base-64,10,3,sv);R(sx-1,base-70,2,5,c('#888888'));R(sx-3,base-56,1,56,c('#c9c4b8'));
+  let sx=92;const sv=c('#f2f2f2'),sb=c('#26262a');for(let y=0;y<56;y+=4)R(sx-3,base-56+y,6,4,(y/4)%2?sb:sv);R(sx-5,base-6,10,6,sv);ell(sx,base-60,24,7,sv);for(let i=-24;i<24;i+=4)R(sx+i,base-62,2,4,sb);ell(sx,base-64,10,3,sv);R(sx-10,base-65,20,1,sb);R(sx-1,base-70,2,5,c('#888888'));
+  {const ax=148,ac=c('#cfd0d6');R(ax,base-20,70,20,ac);R(ax,base-20,70,3,c('#8a8c96'));R(ax+4,base-16,62,6,c('#3f6fb5'));for(let i=0;i<62;i+=3)R(ax+4+i,base-16,1,6,c('#2f5a9a'));for(const mx of[ax+2,ax+66]){R(mx,base-42,2,22,c('#8a8c96'));R(mx-3,base-46,8,4,c('#f4f4f4'))}ctx.font=F(2.6);ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle=c('#14213d');ctx.fillText('BEHRN ARENA',ax+35,base-8)}
   let nx=255;const br=c('#9a4a3a'),cu=c('#5f9f8a');R(nx,base-46,11,46,br);ctx.fillStyle=cu;ctx.beginPath();ctx.moveTo(nx-1,base-46);ctx.lineTo(nx+5.5,base-70);ctx.lineTo(nx+12,base-46);ctx.fill();R(nx+5,base-74,1,5,c('#555555'));R(nx+3,base-72,5,1,c('#555555'));R(nx-26,base-22,28,22,br);ctx.fillStyle=c('#5a3a30');ctx.beginPath();ctx.moveTo(nx-28,base-22);ctx.lineTo(nx-12,base-32);ctx.lineTo(nx+3,base-22);ctx.fill();R(nx+4,base-38,3,5,c('#e9e5dc'));
   let ox=380;const st=c('#a29d92');R(ox,base-28,64,28,st);for(const tx of[ox-6,ox+58]){R(tx,base-40,12,40,st);ell(tx+6,base-40,6,5,cu);R(tx+5,base-48,2,4,cu)}for(let i=0;i<8;i++)R(ox+i*8,base-31,4,3,st);winGrid(ox+4,base-26,56,24,7,gl,8,8);R(ox+30,base-44,1,14,c('#555555'));R(ox+31,base-44,7,5,'#006aa7');R(ox+31,base-42,7,1,'#fecc00');R(ox+33,base-44,1,5,'#fecc00');
   for(let i=0;i<8;i++){const x=470+i*30,hh=20+((i*41)%30);R(x,base-hh,26,hh,c(BC[(i+2)%6]));R(x,base-hh,26,2,c('#5a4a44'));winGrid(x,base-hh+2,26,hh-2,i+40,gl,6,7)}
@@ -251,6 +254,7 @@ function bgOlle(t){room('#c9d3dc','#9a7a5a');R(14,18,40,28,'#fff');R(15,19,38,26
   R(70,78,180,6,'#4a3a2e');R(76,84,4,44,'#4a3a2e');R(240,84,4,44,'#4a3a2e');
   for(let i=0;i<3;i++){const mx=86+i*52;R(mx,40,46,32,'#111');R(mx+2,42,42,26,'#5aa0e6');R(mx+2,58,42,10,'#3f8a3a');R(mx+4+((t*30+i*20)%36),48+i*3,3,3,'#e33');R(mx+20,52,1,5,'#fff');R(mx+18,54,5,1,'#fff');R(mx+20,72,6,6,'#333')}
   for(let i=0;i<45;i++)R(72+i*4,84,4,1,`hsl(${(i*12+t*200)%360},90%,55%)`);
+  R(130,74,52,4,'#222');for(let i=0;i<12;i++)R(132+i*4,75,3,1,'#555');for(const gx of[136,149,163,171])R(gx,74,3,2,'#e6c86a99');R(186,66,12,12,'#2f9e44');R(188,68,8,3,'#fff');T('SC',192,72,2.5,'#2f9e44','center',null);R(200,76,3,1,'#e6c86a');R(206,77,2,1,'#e6c86a');
   for(let i=0;i<6;i++){R(10+i*6,166-((i%2)*2),4,10,'#c8102e');R(11+i*6,163-((i%2)*2),2,3,'#c8102e');R(10+i*6,169-((i%2)*2),4,2,'#fff')}
   sign('OLLES GAMINGRUM',W/2,16,5,'#fff')}
 function drawItem(k,x,y){x=Math.round(x);y=Math.round(y);
@@ -276,7 +280,7 @@ function bgDogge(t){room('#d6d0c2','#8a6a50');windowView(212,18,90,56,t,false);
   const dx=22+((t*12)%66);R(dx,46,6,2,'#2a0a0a');R(dx+2,44,2,2,'#2a0a0a');R(dx-2,45,2,1,'#2a0a0a');R(dx+6,45,2,1,'#2a0a0a');
   R(22,68,66,8,'#0008');T(['[Raid] TANK???','[Guild] Dogge?!','[Raid] wipe...','[Guild] AFK??'][Math.floor(t/2.5)%4],24,69.5,3,'#ffd23f','left',null);
   R(48,80,14,6,'#333');R(150,150,130,5,'#6b4a2a');R(156,155,3,25,'#6b4a2a');R(272,155,3,25,'#6b4a2a');
-  R(254,120,9,30,'#dfe9ffcc');R(256,114,5,6,'#dfe9ffcc');R(254,130,9,8,'#fff');T('V',258.5,131,4,'#1a1a3a','center',null);R(234,124,10,26,'#ff8a1f');R(236,118,6,6,'#ff8a1f');R(234,132,10,5,'#fff');
+  R(254,120,9,30,'#9fd0f5cc');R(256,114,5,6,'#9fd0f5cc');R(254,130,9,8,'#2f6fd6');T('H2O',258.5,132,2.6,'#fff','center',null);R(234,124,10,26,'#ff8a1f');R(236,118,6,6,'#ff8a1f');R(234,132,10,5,'#fff');
   sign('DOGGES FÖRFEST',W/2,16,5,'#fff')}
 function bgClub(t){R(0,0,W,96,'#3d2b2b');for(let y=0;y<96;y+=6)for(let x=(y/6)%2*8;x<W;x+=16)R(x,y,15,5,'#4a3434');
   R(0,0,W,12,'#2a1e1e');for(let i=0;i<4;i++){const x0=50+i*72;ctx.save();ctx.globalAlpha=.12;ctx.fillStyle=['#ffd9a0','#ffb3c8','#b8d8ff','#ffd9a0'][i];ctx.beginPath();const a=Math.sin(t*.8+i*1.4)*.5;ctx.moveTo(x0,10);ctx.lineTo(x0+Math.sin(a-.15)*170,10+Math.cos(a-.15)*170);ctx.lineTo(x0+Math.sin(a+.15)*170,10+Math.cos(a+.15)*170);ctx.fill();ctx.restore();R(x0-3,8,6,4,'#222')}
@@ -312,14 +316,18 @@ function lanCrew(t,bub,talk){LANCREW.forEach((k,i)=>{const x=24+i*39;drawPerson(
   R(4,132,312,4,'#7a5a3a');R(4,136,312,14,'#5a4028');for(let i=0;i<8;i++){const x=24+i*39;R(x-7,124,14,9,'#4a4a52');R(x-7,124,14,1,'#777');R(x-8,132,16,1,'#333')}
   for(const b of bub)if(b.t>0)bubble(b.s,24+b.i*39,94-(b.i%2)*8)}
 function bgRap(t){room('#e3d6bf','#9a7a5a',122);for(let x=6;x<W;x+=12)R(x,0,4,118,'#0000000a');
-  R(14,20,40,26,'#111');for(let i=0;i<4;i++)R(14,20+i*6.5,40,3.25,'#f7d117');R(214,16,50,34,'#111');R(216,18,46,30,'#26305a');T('SEBBES',239,24,4,'#fff','center',null);T('STUDIO',239,33,4,'#ffd23f','center',null);
-  R(270,60,28,62,'#2a2a2a');circ(284,76,8,'#444');circ(284,100,10,'#444');circ(284,76,4,'#666');circ(284,100,5,'#666');
+  R(14,20,40,26,'#111');for(let i=0;i<4;i++)R(14,20+i*6.5,40,3.25,'#f7d117');R(214,20,64,38,'#111');R(216,22,60,34,'#1c1c22');R(276,24,1,30,'#333');R(218,58,56,4,'#222');R(226,96,90,26,'#6b5a8a');R(222,88,98,10,'#7c6b9a');for(let i=0;i<3;i++)R(30+i*10,112,6,8,['#c8102e','#f7d117','#c8102e'][i]);R(24,120,50,4,'#6b4a2a');
   const crew=['olle','dogge','aben','sebbe','rille','calle','buffe'];crew.forEach((k,i)=>drawPerson(PEOPLE[k],128+i*20,138,{t,bob:Math.PI*96/60,cheer:i%2?blink(t,96/60):false,tagUp:(i%2)*7}))}
 function bgAby(t){room('#9a7a58','#8c8a86',96);for(let x=0;x<W;x+=12)R(x,0,1,92,'#6b5238');
-  R(10,30,70,4,'#6b4a2a');R(10,54,70,4,'#6b4a2a');for(let i=0;i<8;i++){R(14+i*8,22,5,8,['#c8102e','#ffd23f','#7a2d8f'][i%3]);R(14+i*8,46,6,8,'#eee')}T('SAFT',45,60,3,'#fff','center','#0006');
-  R(100,60,40,34,'#eee');R(104,64,32,10,'#ccc');T('JULMAT',120,78,3,'#c8102e','center',null);
+  R(8,14,64,40,'#c9a878');for(let y=17;y<52;y+=4)for(let x=11;x<70;x+=4)R(x,y,1,1,'#8a6a48');
+  R(14,18,3,14,'#6b4a2a');R(11,18,9,4,'#555');R(24,18,2,16,'#888');R(22,18,6,3,'#888');R(34,20,14,3,'#aaa');for(let i=0;i<4;i++)R(36+i*3,23,1,2,'#aaa');R(52,18,2,14,'#c8102e');R(51,30,4,4,'#c8102e');R(60,18,6,6,'#f08c00');R(62,24,2,8,'#333');R(14,38,50,3,'#6b4a2a');for(let i=0;i<5;i++)R(16+i*10,34,6,4,['#c8102e','#2f6fd6','#f7d117','#2f9e44','#888'][i]);
+  R(102,30,14,10,'#6b4a2a');ell(109,42,7,9,'#5a3a22');R(105,48,8,5,'#4a2e1a');R(104,40,1,1,'#111');R(113,40,1,1,'#111');for(const sd of[-1,1]){const bx=109+sd*8;R(bx-(sd<0?12:0),24,12,4,'#d9c7a0');for(let i=0;i<4;i++)R(bx-(sd<0?12:0)+i*3,20,2,4,'#d9c7a0')}T('ÄLG',109,56,3,'#fff','center','#0006');
+  R(132,22,10,8,'#6b4a2a');R(136,30,2,4,'#8a6a48');for(const sd of[-1,1]){R(137+sd*3,14,1,8,'#d9c7a0');R(137+sd*5,12,1,4,'#d9c7a0');R(137+sd*2,16,sd>0?3:-1,1,'#d9c7a0')}
+  R(150,62,26,4,'#6b4a2a');ell(160,58,8,4,'#c8601e');R(166,54,4,4,'#c8601e');R(168,52,2,2,'#c8601e');R(152,58,4,2,'#fff');R(167,55,1,1,'#111');R(150,56,4,3,'#c8601e');T('RÄV',163,68,3,'#fff','center','#0006');
+  R(196,56,40,38,'#eee');R(200,60,32,10,'#ccc');T('JULMAT',216,74,3,'#c8102e','center',null);
   for(let i=0;i<6;i++)R(250+i*10,90-i*12,24,4,'#6b4a2a');R(292,10,22,28,'#5a3a24');R(296,14,6,8,'#fff6c8');
-  windowView(170,20,40,16,t,false)}
+  R(178,14,40,16,'#f4f4f4');windowView(180,16,36,12,t,false);
+  const mx=30,my=95;circ(mx,my-6,7,'#222');circ(mx,my-6,3,'#888');circ(mx+38,my-6,7,'#222');circ(mx+38,my-6,3,'#888');ctx.strokeStyle='#999';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(mx,my-6);ctx.lineTo(mx+14,my-16);ctx.lineTo(mx+30,my-16);ctx.lineTo(mx+38,my-6);ctx.stroke();R(mx+10,my-22,22,6,'#f08c00');R(mx+12,my-24,10,3,'#222');R(mx+30,my-28,2,10,'#999');R(mx+28,my-30,8,2,'#222');R(mx+34,my-20,8,3,'#f08c00');T('KROSS',mx+21,my-21,2.5,'#fff','center',null)}
 
 /* ---------- locations / story ---------- */
 const BUILD=[
@@ -342,27 +350,27 @@ const LOCS=[
   desc:'Olle kan inte pausa. Rulla hans gamingstol och fånga Cola och Kexchoklad. Undvik grönsakerna!',
   keys:[['LR','Rulla stolen']],goal:'Mål: 30 poäng',
   bg:t=>{bgOlle(t);olleChair(160);drawPerson(PEOPLE.olle,160,150,{t});olleSeat(160);drawPerson(PEOPLE.gabbe,228,152,{t,dir:-1})},
-  intro:[['olle','GABBE! Kom in, kom in. Akta sladdarna, de är bärande.'],['gabbe','Olle... det luktar som en Coca Cola-fabrik som har brunnit här inne.'],['olle','Det är doften av vinnare. Jag har inte rest mig ur stolen sen i tisdags.'],['gabbe','Och det står STÄLLEN på din tröja. Igen.'],['olle','Jag har sju likadana. Lyssna nu: jag är mitt i en match och kan inte pausa. Kasta allt käk till mig!'],['olle','Cola och Kexchoklad, tack. Kommer det grönsaker så dör jag.']],
-  outro:[['olle','*RAAAP* ...förlåt. Det där var tre dagars kolsyra.'],['gabbe','Du droppar på tangentbordet, bror.'],['olle','Det är inte svett. Det är passion.'],['olle','Ta en Cola på vägen. Och kolla till William, han sitter på Max igen.']]},
+  intro:[['olle','GABBE! Kom in, kom in. Akta sladdarna, de är bärande.'],['gabbe','Olle... det luktar som en Coca Cola-fabrik som har brunnit här inne.'],['olle','Det är doften av vinnare. Jag har inte rest mig ur stolen sen i tisdags.'],['gabbe','Och det står STÄLLEN på din tröja. Igen.'],['olle','Jag har sju likadana.'],['gabbe','Varför glänser tangentbordet?'],['olle','Sourcream-chips. Fettet ger bättre grepp om WASD.'],['olle','Lyssna nu: jag är mitt i en match och kan inte pausa. Kasta allt käk till mig!'],['olle','Cola och Kexchoklad, tack. Kommer det grönsaker så dör jag.']],
+  outro:[['olle','*RAAAP* ...förlåt. Det där var tre dagars kolsyra.'],['gabbe','Du droppar på tangentbordet, bror.'],['olle','Det är inte svett. Det är passion.'],['olle','Ta en Cola på vägen. Jag och Sebbe ska möta William på Max, häng med!']]},
  {place:'MAX',who:'William',b:'max',title:'WILLIAM PÅ MAX',col:'#5df2ff',
-  desc:'Bråkstakarna från förra helgen är tillbaka på Max parkering, vissa hoppar ur en bil. Slå åt rätt håll när de kommer nära. Slår du i luften blir William snurrig en stund.',
+  desc:'Sebbe kastade en pommes på Olle men träffade en bråkstake. Nu blir fler och fler arga, och vissa hoppar ur en bil. Slå åt rätt håll när de kommer nära. Slår du i luften blir William snurrig en stund.',
   keys:[['L','Slå vänster'],['R','Slå höger']],goal:'Mål: 20 knockouts',
-  bg:t=>{bgMax(t);drawPerson(PEOPLE.william,150,150,{t,dir:1});drawPerson(PEOPLE.gabbe,184,152,{t,dir:-1})},
-  intro:[['william','Gabbe! Sätt dig. Jag sitter bara här och äter min meny i lugn och ro.'],['gabbe','...varför har du lindat knogarna?'],['william','Ingen anledning. Ingen alls.'],['sys','*Däck skriker på parkeringen. Bildörrar smäller.*'],['william','Okej, det finns kanske en anledning. Bråkstakarna från förra helgen är tillbaka.'],['william','Håll i min pommes. Det här tar två minuter.']],
+  bg:t=>{bgMax(t);drawPerson(PEOPLE.olle,104,150,{t,dir:1});drawPerson(PEOPLE.sebbe,128,150,{t,dir:-1});drawPerson(PEOPLE.william,160,150,{t,dir:1});drawPerson(PEOPLE.gabbe,190,152,{t,dir:-1});drawPerson(thug(),262,150,{t,dir:-1})},
+  intro:[['william','Gabbe! Sätt dig. Sebbe och Olle är också här, vi äter bara lite i lugn och ro.'],['sebbe','Olle! Fånga!'],['sys','*Sebbe kastar en pommes mot Olle. Den missar och träffar en bråkstake i nacken.*'],['olle','...Sebbe.'],['sebbe','Oj.'],['sys','*Fler i träningsoverall reser sig. Däck skriker på parkeringen. Bildörrar smäller.*'],['william','Okej. Nu blir det fler och fler. Håll i min meny, det här tar två minuter.']],
   outro:[['william','...'],['gabbe','William? Allt okej?'],['william','Vet du vad, Gabbe? Jag skiter i allt det här. Örebro, Max, allt.'],['william','Jag drar till Mexiko. Flyget går om fyrtio minuter.'],['gabbe','Du har ju bara på dig en hoodie och ena skon!'],['william','Det är allt man behöver. ¡Adiós, amigo! Hälsa Dogge, han har förfest ikväll!']],
   after:back=>setScene(PlaneScene(back))},
  {place:'DOGGES',who:'Dogge',b:'dogge',title:'DOGGES FÖRFEST',col:'#7dff6a',
-  desc:'Vodka och läsk, exakt femtio-femtio. Håll inne A för att hälla vodka och släpp på strecket. Läsken fyller på resten. Sen sveper du.',
+  desc:'Vatten och läsk, exakt femtio-femtio. Håll inne A för att hälla vatten och släpp på strecket. Läsken fyller på resten. Sen sveper du.',
   keys:[['A','Håll för att hälla']],goal:'Mål: 300 poäng på 5 drinkar',
   bg:t=>{bgDogge(t);drawPerson(PEOPLE.dogge,56,150,{t});drawPerson(PEOPLE.gabbe,190,150,{t,dir:-1})},
-  intro:[['dogge','Tyst, jag är mitt i en raid. ...okej, jag är AFK. Välkommen på förfest!'],['gabbe','Hur länge har du raidat?'],['dogge','Sen 2007 ungefär. Min paladin har bättre kondis än jag.'],['dogge','Regeln här är enkel: vodka och läsk, femtio-femtio. Inte mer, inte mindre. Det är vetenskap.'],['dogge','Du häller, jag svarar guilden. Förstör du en drink blir det en officiell varning.']],
+  intro:[['dogge','Tyst, jag är mitt i en raid. ...okej, jag är AFK. Välkommen på förfest!'],['gabbe','Hur länge har du raidat?'],['dogge','Sen 2007 ungefär. Min paladin har bättre kondis än jag.'],['dogge','Regeln här är enkel: vatten och läsk, femtio-femtio. Inte mer, inte mindre. Det är vetenskap.'],['gabbe','Vatten? På en förfest?'],['dogge','Hydrering, Gabbe. Raiden börjar klockan sex imorgon.'],['dogge','Du häller, jag svarar guilden. Förstör du en drink blir det en officiell varning.']],
   outro:[['dogge','Perfekt balans. Som en välspecad paladin.'],['gabbe','Ska du inte med till stan?'],['dogge','Kan inte, guilden har wipeat fyra gånger utan mig. Men Aben DJ:ar på Stora ikväll. Gå och kolla, det blir kaos.']]},
  {place:'STORA ÖREBRO',who:'Aben',b:'stora',title:'ABEN PÅ STORA',col:'#ffa64d',
   desc:'Aben jagar nummer på dansgolvet, men han är också DJ. Spring tillbaka till DJ-båset innan låten tar slut, annars blir vakterna sura.',
-  keys:[['LRUD','Spring']],goal:'Mål: 5 nummer',
+  keys:[['LRUD','Spring']],goal:'Mål: 10 nummer',
   bg:t=>{bgClub(t);booth(t);drawPerson(PEOPLE.aben,90,150,{t,bob:8});drawPerson(PEOPLE.gabbe,130,152,{t,dir:-1});GIRLS.slice(0,4).forEach((g,i)=>drawPerson(g,190+i*30,145+(i%2)*10,{t:t+i,bob:8}))},
-  intro:[['aben','GABBE! Välkommen till Stora! Ikväll är jag både DJ och kärleksguru.'],['gabbe','Borde inte du stå bakom skivspelarna?'],['aben','Låten är typ tolv sekunder lång. Jag hinner.'],['gabbe','Det är inte så tid fungerar, Aben.'],['aben','Fem nummer ikväll. Och om musiken tystnar blir vakterna sura, så jag springer tillbaka och lägger på nästa låt.']],
-  outro:[['aben','FEM NUMMER! Jag är en legend!'],['gabbe','Två av dem gick till Taxi Örebro.'],['aben','En taxi är också en relation, Gabbe.'],['aben','Sebbe ringde förresten. Brynäs spelar och han har redan öppnat Fireballen.']]},
+  intro:[['aben','GABBE! Välkommen till Stora! Ikväll är jag både DJ och kärleksguru.'],['gabbe','Borde inte du stå bakom skivspelarna?'],['aben','Låten är typ tolv sekunder lång. Jag hinner.'],['gabbe','Det är inte så tid fungerar, Aben.'],['gabbe','Vänta... jobbar inte du egentligen med att sälja Volkswagen på Möller Bil?'],['aben','Shh! Ikväll är jag DJ Aben. Golfarna får vänta till måndag.'],['aben','Tio nummer ikväll. Och om musiken tystnar blir vakterna sura, så jag springer tillbaka och lägger på nästa låt.']],
+  outro:[['aben','TIO NUMMER! Jag är en legend!'],['gabbe','Fyra av dem gick till Taxi Örebro. Och ett till Möller Bil.'],['aben','En taxi är också en relation, Gabbe.'],['aben','Sebbe ringde förresten. Brynäs spelar och han har redan öppnat Fireballen.']]},
  {place:'SEBBES',who:'Sebbe',b:'sebbe',title:'BRYNÄS & FIREBALL',col:'#f7d117',
   desc:'Domaren dömer fel: skrik! Brynäs gör mål: heja! Shot på bordet: drick! Ju fler shots, desto mer gungar rummet.',
   keys:[['L','Skrik på domaren'],['R','Heja Brynäs'],['A','Ta shoten']],goal:'Mål: 20 rätt, högst 5 missar',
@@ -377,16 +385,16 @@ const LOCS=[
   outro:[['rille','Linjen håller! Nu kan jag äntligen svara i gruppchatten.'],['sys','*Rille skrev i Gucci Gang: "haha"*'],['gabbe','Tre veckor och det blev "haha".'],['rille','Spara energi. Gå till Calle förresten, han har LAN hos Helena och Uffe. Hela gänget är där.']]},
  {place:'HELENA & UFFES',who:'Calle',b:'lan',title:'LAN HOS CALLE',col:'#d59bff',
   desc:'Turneringsfinal! Calle visar taktiken som en serie pilar på storbildsskärmen. Kom ihåg ordningen och tryck in den. Varje runda blir taktiken längre och snabbare.',
-  keys:[['LURD','Upprepa taktiken']],goal:'Mål: vinn 8 rundor',
-  bg:t=>{bgLan(t);sign('CALLES TAKTIK',160,40,6,'#fff');lanCrew(t,[{i:0,s:'ALI ALI ALI!',t:(t%5)<1.4?.5:0},{i:3,s:'HE HE HE!',t:((t+2.5)%5)<1.4?.5:0}],false);drawPerson(PEOPLE.helena,282,150,{t,tagUp:6});drawPerson(PEOPLE.uffe,302,150,{t})},
-  intro:[['helena','Hej Gabbe! Alla är i källaren. De har varit där sen i fredags.'],['uffe','Säg till Calle att jag vill ha tillbaka min förlängningssladd.'],['calle','GABBE! Nu är hela gänget här. Till och med William, på videosamtal från Mexiko.'],['william','¡Hola! Wifi:n här är bättre än i Uffes källare.'],['olle','ALI ALI ALI!'],['dogge','HE HE HE!'],['calle','Det är turneringsfinal. Jag visar taktiken på storbildsskärmen, du kör exakt som jag säger. Inga egna idéer.'],['helena','Det finns köttbullar uppe om ni blir hungriga!']],
+  keys:[['LURD','Upprepa taktiken']],goal:'Mål: vinn 4 rundor',
+  bg:t=>{bgLan(t);sign('CALLES TAKTIK',160,40,6,'#fff');lanCrew(t,[{i:0,s:'ALI ALI ALI!',t:(t%5)<1.4?.5:0},{i:3,s:'HE HE HE!',t:((t+2.5)%5)<1.4?.5:0},{i:6,s:'RUSH B!',t:((t+1.2)%5)<1.4?.5:0}],false);drawPerson(PEOPLE.helena,282,150,{t,tagUp:6});drawPerson(PEOPLE.uffe,302,150,{t})},
+  intro:[['helena','Hej Gabbe! Alla är i källaren. De har varit där sen i fredags.'],['uffe','Säg till Calle att jag vill ha tillbaka min förlängningssladd.'],['calle','GABBE! Nu är hela gänget här. Till och med William, på videosamtal från Mexiko.'],['william','¡Hola! Wifi:n här är bättre än i Uffes källare.'],['olle','ALI ALI ALI!'],['dogge','HE HE HE!'],['buffe','RUSH B! RUSH B!'],['calle','Det är turneringsfinal. Jag visar taktiken på storbildsskärmen, du kör exakt som jag säger. Inga egna idéer.'],['helena','Det finns köttbullar uppe om ni blir hungriga!']],
   outro:[['calle','VI VANN FINALEN!'],['sys','*Hela källaren: ALI ALI ALI! HE HE HE!*'],['uffe','Vad är det för oväsen där nere?!'],['calle','Uffe! Vi lånar sladden en vecka till!'],['uffe','CAAALLE!'],['calle','Sebbe har förresten bokat en spelning åt dig. Hemma hos honom. Ikväll.'],['gabbe','Va?!']]},
- {place:'SEBBES',who:'Gabbe',b:'sebbe',title:'GABBE PÅ MICKEN',col:'#ff6fb5',
-  desc:'Gabbes debut i Sebbes vardagsrum. Tryck på pilarna precis när de når strecken. Träffa minst hälften för att publiken ska fortsätta lyssna.',
+ {place:'SEBBES',who:'Gabbe',b:'sebbe',title:'GABBE FICK FEELING',col:'#ff6fb5',
+  desc:'Mitt i Sebbes vardagsrum får Gabbe plötsligt feeling. Tryck på pilarna precis när de når strecken. Träffa minst hälften för att publiken ska fortsätta lyssna.',
   keys:[['LDUR','Tryck i takt']],goal:'Mål: minst 50 % träffar',
-  bg:t=>{bgRap(t);drawPerson(PEOPLE.gabbe,64,160,{t,s:1.4,mic:1})},
-  intro:[['sebbe','Gabbe. Alla är här. Det är dags.'],['gabbe','Dags för vad?'],['sebbe','Du har snackat om din rap i fem år. Mikrofonen är din, bror.'],['gabbe','...okej. Men den är grov. Jag har inte censurerat något.'],['sebbe','Det är därför vi är här.']],
-  outro:[['sebbe','...det där var det sämsta jag har hört. Jag älskar det.'],['gabbe','Jag släpper den imorgon. Alla plattformar.'],['sebbe','Ta det sen. Buffe är i Åby hos Eva och Per med nån Natte, och det luktar bensin hela vägen hit.']]},
+  bg:t=>{bgRap(t);drawPerson(PEOPLE.gabbe,64,160,{t,s:1.4})},
+  intro:[['sebbe','Gabbe! Kom in, alla är här. Vi kollar bara lite TV.'],['gabbe','...'],['sebbe','Gabbe? Varför står du upp?'],['gabbe','Tyst. Jag har fått feeling.'],['sebbe','Nej. Inte nu igen.'],['gabbe','Det kommer en vers. Den är grov. Ingen kan stoppa den.'],['sebbe','ALLA, TYST! Gabbe har fått feeling!']],
+  outro:[['sebbe','...det där var det sämsta jag har hört. Jag älskar det.'],['gabbe','Jag kommer inte ihåg ett enda ord av den.'],['sebbe','Ta det sen. Buffe är i Åby hos Eva och Per med nån Natte, och det luktar bensin hela vägen hit.']]},
  {place:'ÅBY',who:'Buffe',b:'aby',title:'BRAND I ÅBY',col:'#ff8a8a',
   desc:'Natte häller bensin och Buffe tänder på. Spruta skum med A åt det håll du tittar. Spring in i dem för att sno dunken och tändaren en stund.',
   keys:[['LRUD','Spring'],['A','Spruta skum (håll in)']],goal:'Mål: rädda källaren i 45 sekunder',
@@ -396,7 +404,7 @@ const LOCS=[
 ];
 const INTRO=[['gabbe','Fan vad tyst det är i lägenheten...'],['gabbe','Ingen har hörts av i gruppchatten på hela dagen. Det här duger inte.'],['gabbe','Dags att samla Gucci Gang. Första stopp: Olle i Hovsta.'],['sys','Gå med piltangenterna. Tryck upp eller A vid en dörr för att gå in.']];
 const END_A=[['gabbe','Hemma igen.'],['gabbe','Det är så tyst här.'],['gabbe','Förr var vi alltid tillsammans. Varje helg. Varje kväll.'],['gabbe','Nu har alla sina egna liv. William är i Mexiko, Calle och Buffe har barn...'],['gabbe','De gamla goda tiderna är över.'],['sys','*Någon ropar nerifrån gatan. Gabbe går ut.*']];
-const END_B=[['william','¡HOLA GABBE! Jag flög hem från Mexiko bara för det här!'],['calle','Vi måste hem och byta blöja snart, men vi ville säga hej!'],['buffe','Samma här. Lillen sover äntligen.'],['olle','Jag har med mig en Cola till dig!'],['dogge','Raiden börjar åtta. Var inte sen.'],['sebbe','BRYNÄS FÖR ALLTID!'],['aben','Jag är fortfarande singel, om nån undrar.'],['rille','Jag med. Gruppchatten är mitt enda förhållande.'],['gabbe','Det är inte över. Det har bara ändrats lite.'],['gabbe','GUCCI GANG FÖR ALLTID!']];
+const END_B=[['william','¡HOLA GABBE! Jag flög hem från Mexiko bara för det här!'],['calle','Kajsa och jag måste hem och byta Frejas blöja snart, men vi ville säga hej!'],['buffe','Samma här. Wilma säger att Elton äntligen sover.'],['olle','Jag har med mig en Cola till dig!'],['dogge','Raiden börjar åtta. Var inte sen.'],['sebbe','BRYNÄS FÖR ALLTID!'],['aben','Jag är fortfarande singel, om nån undrar.'],['rille','Jag med. Gruppchatten är mitt enda förhållande.'],['gabbe','Det är inte över. Det har bara ändrats lite.'],['gabbe','GUCCI GANG FÖR ALLTID!']];
 const LYR=['Yo, det är Gabbe på micken, ni vet vem fan jag är','Blond och tatuerad, varenda muskel är på riktigt här','Gucci Gang i Örebro, vi äger hela jävla stan','Olle svettas Coca Cola, William stack till Mexiko, fan','Dogge häller femtio-femtio, sen wipear han sin raid','Aben jagar nummer men går hem ensam, aj aj aj','Sebbe skriker på domarn, Fireball rakt i blodet','Rille krigar vid fronten, Calle LANar med Uffes jävla sladd','Buffe och hans polare med bensin, ring för fan brandkåren nu','Gucci Gang för alltid, och ni andra kan dra åt helvete!'];
 
 /* ---------- save ---------- */
@@ -515,7 +523,7 @@ class WillGame{constructor(){Object.assign(this,{state:'play',t:0,ko:0,goal:20,l
     if(best){best.ko=1;best.vx=d*rand(150,210);best.vy=-rand(120,170);this.ko++;sfx.hit();this.fl.add(pick(['POW!','BAM!','KAPOW!','SMACK!']),best.x,116,'#ffe14d')}
     else{this.stun=.35;this.fl.add('MISS',160+d*20,120,'#ddd');tone(140,.08,'square',.03)}}
   result(){return this.ko+' knockouts'}
-  draw(){const t=this.t;bgMax(t);if(this.car)car(this.car.x,150,this.car.col,this.car.side<0?1:-1);
+  draw(){const t=this.t;bgMax(t);drawPerson(PEOPLE.olle,118,121,{t,s:.8,cheer:blink(t,1.3)});drawPerson(PEOPLE.sebbe,176,121,{t,s:.8,dir:-1,talk:1});if(this.car)car(this.car.x,150,this.car.col,this.car.side<0?1:-1);
     R(128,151,1,2,'#ffffff88');R(192,151,1,2,'#ffffff88');
     for(const e of this.en){if(e.ko){ctx.save();ctx.translate(e.x,e.y-12);ctx.rotate(e.r);drawPerson(e.p,0,12,{t:e.t});ctx.restore()}else drawPerson(e.p,e.x,150,{t:e.t,walk:1,dir:e.dir})}
     const fl=this.hurt>0&&blink(t,8);drawPerson(PEOPLE.william,160,150,{t,dir:this.pd,alpha:fl?.4:1});
@@ -536,17 +544,17 @@ class DoggeGame{constructor(){Object.assign(this,{state:'play',t:0,r:0,N:5,fill:
     if(this.ph==='ready'){if(K.A&&this.pt>.35){this.ph='pour';this.pt=0}}
     else if(this.ph==='pour'){this.fill+=sp*dt;if(Math.floor(this.pt*10)!==Math.floor((this.pt-dt)*10))tone(280+this.fill*500,.05,'sine',.03);
       if(!K.A||this.fill>=1){this.fill=Math.min(1,this.fill);this.mix=this.fill;this.ph='mix';this.pt=0;const pts=Math.max(0,Math.round(100-Math.abs(this.fill-.5)*400));this.score+=pts;
-        const gr=pts>=90?'PERFEKT!':pts>=70?'BRA!':pts>=40?'OKEJ...':this.fill>.5?'FÖR STARKT!':'BARNDRINK!';this.fl.add(gr+' +'+pts,200,58,pts>=70?'#7dff6a':pts>=40?'#ffe14d':'#ff5f5f');pts>=70?sfx.coin():sfx.bad()}}
+        const gr=pts>=90?'PERFEKT!':pts>=70?'BRA!':pts>=40?'OKEJ...':this.fill>.5?'FÖR UTSPÄTT!':'FÖR SÖTT!';this.fl.add(gr+' +'+pts,200,58,pts>=70?'#7dff6a':pts>=40?'#ffe14d':'#ff5f5f');pts>=70?sfx.coin():sfx.bad()}}
     else if(this.ph==='mix'){this.mix=this.fill+(1-this.fill)*Math.min(1,this.pt/.8);if(this.pt>1.1){this.ph='svep';this.pt=0;noise(.25,.05,800)}}
     else if(this.ph==='svep'){if(this.pt>1){this.r++;this.fill=0;this.mix=0;if(this.r>=this.N)this.state=this.score>=300?'win':'lose';else{this.ph='ready';this.pt=0}}}}
   result(){return this.score+' poäng (300 krävs)'}
   draw(){const t=this.t;bgDogge(t);drawPerson(PEOPLE.dogge,56,150,{t});
     const gx=200,gb=148,gh=72;let k=1;if(this.ph==='svep')k=Math.max(0,1-this.pt*1.2);const lift=this.ph==='svep'?Math.min(1,this.pt*3)*-12:0;
     ctx.save();ctx.translate(0,lift);ctx.beginPath();ctx.moveTo(gx-14,gb);ctx.lineTo(gx+14,gb);ctx.lineTo(gx+18,gb-gh);ctx.lineTo(gx-18,gb-gh);ctx.closePath();ctx.fillStyle='rgba(255,255,255,.25)';ctx.fill();ctx.save();ctx.clip();
-    const v=this.fill*k,m=(this.ph==='mix'||this.ph==='svep'?this.mix:this.fill)*k;R(gx-20,gb-m*gh,40,(m-v)*gh,'#ff8a1f');R(gx-20,gb-v*gh,40,v*gh,'rgba(235,245,255,.9)');ctx.restore();
+    const v=this.fill*k,m=(this.ph==='mix'||this.ph==='svep'?this.mix:this.fill)*k;R(gx-20,gb-m*gh,40,(m-v)*gh,'#ff8a1f');R(gx-20,gb-v*gh,40,v*gh,'rgba(150,205,245,.85)');ctx.restore();
     ctx.strokeStyle='#5a6a7a';ctx.lineWidth=1;ctx.stroke();R(gx-14,gb,28,3,'#ffffff88');ctx.restore();
     ctx.setLineDash([3,2]);ctx.strokeStyle='#e8344f';ctx.beginPath();ctx.moveTo(gx-26,gb-gh/2);ctx.lineTo(gx+26,gb-gh/2);ctx.stroke();ctx.setLineDash([]);T('50%',gx+28,gb-gh/2-3,4.5,'#e8344f','left','#fff');
-    if(this.ph==='pour'){ctx.save();ctx.translate(gx-14,gb-gh-14);ctx.rotate(2.3);R(-5,-12,10,24,'#dfe9ffdd');R(-3,-18,6,6,'#dfe9ffdd');R(-5,-4,10,6,'#fff');ctx.restore();R(gx-1,gb-gh-6,2,gh*(1-this.fill)+6,'rgba(225,240,255,.9)')}
+    if(this.ph==='pour'){ctx.save();ctx.translate(gx-14,gb-gh-14);ctx.rotate(2.3);R(-5,-12,10,24,'#9fd0f5dd');R(-3,-18,6,6,'#9fd0f5dd');R(-5,-4,10,6,'#2f6fd6');ctx.restore();R(gx-1,gb-gh-6,2,gh*(1-this.fill)+6,'rgba(150,205,245,.9)')}
     if(this.ph==='mix'&&this.pt<.8){ctx.save();ctx.translate(gx+14,gb-gh-14);ctx.rotate(-2.3);R(-5,-12,10,24,'#ff8a1f');R(-3,-18,6,6,'#ff8a1f');ctx.restore();R(gx,gb-gh-6,2,gh*(1-this.mix)+6,'#ff8a1f')}
     if(this.ph==='svep')T('SVEP!',gx,40,10,'#ffd23f','center');
     if(this.ph==='ready'&&blink(t,1.5))T('HÅLL A FÖR ATT HÄLLA',gx,28,5,'#fff','center');if(this.ph==='pour')T('SLÄPP VID 50%!',gx,28,5,'#ffd23f','center');
@@ -555,7 +563,7 @@ LOCS[2].Game=DoggeGame;
 
 /* ---------- minigame 4: Aben ---------- */
 const REJ=['NEJ TACK!','JAG HAR KILLE!','SPELA MUSIK!','PINSAMT...','VEM ÄR DU?','DU LUKTAR SPRAY!'];
-class AbenGame{constructor(){Object.assign(this,{state:'play',t:0,x:120,y:140,dir:0,walk:false,nums:0,goal:5,lives:3,max:11,song:11,fl:Floaters(),shake:0});this.g=GIRLS.slice(0,6).map(p=>this.mk(p))}
+class AbenGame{constructor(){Object.assign(this,{state:'play',t:0,x:120,y:140,dir:0,walk:false,nums:0,goal:10,lives:3,max:11,song:11,fl:Floaters(),shake:0});this.g=GIRLS.slice(0,6).map(p=>this.mk(p))}
   mk(p){const a=Math.random()*6.28;return{p,x:rand(110,300),y:rand(112,172),vx:Math.cos(a)*20,vy:Math.sin(a)*20,cd:0,wt:rand(0,2),t:rand(0,9)}}
   update(dt){this.t+=dt;this.fl.upd(dt);this.shake-=dt;
     let vx=(K.R?1:0)-(K.L?1:0),vy=(K.D?1:0)-(K.U?1:0);const l=Math.hypot(vx,vy)||1;this.walk=!!(vx||vy);if(vx)this.dir=vx;
@@ -623,12 +631,12 @@ class RilleGame{constructor(){Object.assign(this,{state:'play',t:0,y:140,kills:0
 LOCS[5].Game=RilleGame;
 
 /* ---------- minigame 7: LAN (taktikminne) ---------- */
-const CHANTS=['ALI ALI ALI!','HE HE HE!'],DIRF={L:392,U:523,R:659,D:330},DIRC={L:'#e8344f',U:'#2f9e44',R:'#2f6fd6',D:'#f08c00'};
-class LanGame{constructor(){Object.assign(this,{state:'play',t:0,round:0,N:8,lives:3,seq:[],ph:'show',i:0,pt:0,fl:Floaters(),bub:[],nb:rand(1.5,3),lit:null,lastK:-1,fk:null,ft:0});this.newSeq()}
-  newSeq(){this.seq=Array.from({length:3+this.round},()=>pick(['L','U','R','D']));this.ph='show';this.i=0;this.pt=-.6;this.lastK=-1}
-  step(){return Math.max(.34,.66-this.round*.04)}
+const CHANTS=['ALI ALI ALI!','HE HE HE!','RUSH B!','RUSH B, DON\'T STOP!','HEADSHOT!','FLASHA UT!','PLANTA BOMBEN!','DEFUSA!','ECO-RUNDA!','FORCE BUY!','AWP:N ÄR MIN!','1 KVAR, LOW HP!','NICE CLUTCH!','GG EZ!','TA MID!','NADE UT!'],DIRF={L:392,U:523,R:659,D:330},DIRC={L:'#e8344f',U:'#2f9e44',R:'#2f6fd6',D:'#f08c00'};
+class LanGame{constructor(){Object.assign(this,{state:'play',t:0,round:0,N:4,lives:3,seq:[],ph:'show',i:0,pt:0,fl:Floaters(),bub:[],nb:rand(1.5,3),lit:null,lastK:-1,fk:null,ft:0});this.newSeq()}
+  newSeq(){this.seq=Array.from({length:4+this.round*2},()=>pick(['L','U','R','D']));this.ph='show';this.i=0;this.pt=-.6;this.lastK=-1}
+  step(){return Math.max(.36,.62-this.round*.06)}
   update(dt){this.t+=dt;this.pt+=dt;this.ft-=dt;this.fl.upd(dt);
-    this.nb-=dt;if(this.nb<=0){this.nb=rand(3,6.5);const s=Math.random()<.5?0:1;const n=1+Math.floor(Math.random()*3);[0,1,2,3,5,6].sort(()=>Math.random()-.5).slice(0,n).forEach((i,k)=>this.bub.push({i,s:CHANTS[s],t:-k*.3}));sfx.chant(s)}
+    this.nb-=dt;if(this.nb<=0){this.nb=rand(3,6.5);const chant=Math.random()<.4;const s=chant?Math.floor(Math.random()*2):2+Math.floor(Math.random()*(CHANTS.length-2));const n=chant?2+Math.floor(Math.random()*2):1;[0,1,2,3,5,6].sort(()=>Math.random()-.5).slice(0,n).forEach((i,k)=>this.bub.push({i,s:CHANTS[s],t:-k*.3}));if(chant)sfx.chant(s);else tone(520,.08,'square',.03)}
     for(const b of this.bub)b.t+=dt;this.bub=this.bub.filter(b=>b.t<1.5);
     const st=this.step();this.lit=null;
     if(this.ph==='show'){if(this.pt>=0){const k=Math.floor(this.pt/st);if(k<this.seq.length){if(this.pt-k*st<st*.72){this.lit=this.seq[k];if(k!==this.lastK){this.lastK=k;tone(DIRF[this.seq[k]],.18,'square',.045)}}}else{this.ph='input';this.i=0;this.pt=0}}}
@@ -661,7 +669,7 @@ class RapGame{constructor(){const r=rng(9);this.bt=60/96;this.lead=4*this.bt+.5;
     for(const n of this.notes)if(!n.h&&t>n.t+.17){n.h=2;this.combo=0;this.judge='MISS';this.jt=.5}
     if(t>this.end)this.state=this.hits/this.notes.length>=.5?'win':'lose'}
   result(){return Math.round(this.hits/this.notes.length*100)+' % träffar, bästa combo '+this.best}
-  draw(){const t=this.t;bgRap(t);const beat=Math.max(0,(t-.5)/this.bt);drawPerson(PEOPLE.gabbe,292,166,{t,s:1.5,mic:1,bob:Math.PI*96/60,cheer:this.combo>8&&blink(t,96/60)});
+  draw(){const t=this.t;bgRap(t);const beat=Math.max(0,(t-.5)/this.bt);drawPerson(PEOPLE.gabbe,292,166,{t,s:1.5,bob:Math.PI*96/60,cheer:this.combo>8&&blink(t,96/60)});
     R(14,0,92,H,'rgba(10,16,40,.6)');
     LANES.forEach((k,i)=>{const fx=this.flash[i]>0;arrowTri(k,LX[i],150,fx?8:7,fx?LCOL[i]:'#ffffff55');arrowTri(k,LX[i],150,4.5,'#1a2240')});
     for(const n of this.notes){if(n.h===1)continue;const y=150-(n.t-t)*110;if(y<-10||y>190)continue;const c=n.h===2?'#666':LCOL[n.l];arrowTri(LANES[n.l],LX[n.l],y,7,'#fff');arrowTri(LANES[n.l],LX[n.l],y,6,c)}
@@ -703,17 +711,22 @@ class FireGame{constructor(){Object.assign(this,{state:'play',t:0,time:45,x:160,
 LOCS[8].Game=FireGame;
 
 /* ---------- ending ---------- */
-const GF=GIRLS;
+const GF={emma:{name:'EMMA',hair:'#f4dc72',style:'long',h:26,shirt:'#ff8fb8',skirt:'#ff8fb8',skin:'#f1c39f',pants:'#f1c39f'},
+  moa:{name:'MOA',hair:'#5a3a22',style:'long',h:26,shirt:'#7fb8ff',skirt:'#2a2a3a',skin:'#f1c39f',pants:'#f1c39f'},
+  ella:{name:'ELLA',hair:'#f0e0a0',style:'bun',h:27,shirt:'#f7d117',skirt:'#111',skin:'#f1c39f',pants:'#f1c39f'},
+  kajsa:{name:'KAJSA',hair:'#e9d38a',style:'long',h:27,shirt:'#c77dff',skirt:'#c77dff',skin:'#f1c39f',pants:'#f1c39f'},
+  wilma:{name:'WILMA',hair:'#f4dc72',style:'bob',h:26,shirt:'#7dcf6a',skirt:'#2a2a3a',skin:'#f1c39f',pants:'#f1c39f'},
+  bella:{name:'BELLA',hair:'#f6e48a',style:'long',h:26,shirt:'#ff6f6f',skirt:'#ff6f6f',skin:'#f1c39f',pants:'#f1c39f'}};
 function lineupBg(t,waving){sky(t,150);orebro(200,134,.4);hills(300,136);R(0,146,W,4,'#6aa84f');R(0,150,W,30,'#bdb8ae');R(0,150,W,1,'#8a857c');
   R(0,40,64,110,'#c9b89a');winGrid(0,46,64,90,3,'#7d9db8',9,11);R(26,132,12,18,'#5a3a2a');R(10,42,44,10,'#263238');T('GABBES',32,44,5,'#fff','center',null);
-  const back=[['olle',0],['dogge',1],['sebbe',2],['aben',-1],['rille',-1]];let x=92,k=0;
-  for(const[n,g]of back){drawPerson(PEOPLE[n],x,136,{t:t+x,wave:waving,s:.9,tagUp:(k++%2)*6});x+=18;if(g>=0){drawPerson(GF[g],x,136,{t:t+x+1,wave:waving,s:.9});x+=24}else x+=12}
+  const back=[['olle','emma'],['dogge','moa'],['sebbe','ella'],['aben',null],['rille',null]];let x=86;
+  for(const[n,g]of back){drawPerson(PEOPLE[n],x,136,{t:t+x,wave:waving,s:.9});x+=19;if(g){drawPerson(GF[g],x,136,{t:t+x+1,wave:waving,s:.9,tagUp:6});x+=27}else x+=14}
   drawPerson(PEOPLE.gabbe,44,166,{t,dir:1,cheer:waving&&blink(t,.5)});
-  let fx=80;drawPerson(PEOPLE.william,fx,166,{t,wave:waving,poncho:1,sombrero:1});drawPerson(GF[4],fx+16,166,{t:t+2,wave:waving});
-  fx=140;drawPerson(PEOPLE.calle,fx,166,{t,wave:waving});drawPerson(GF[5],fx+16,166,{t:t+3,wave:waving});pram(fx+36,166,'#7a2d8f');
-  fx=222;drawPerson(PEOPLE.buffe,fx,166,{t,wave:waving});drawPerson(GF[6],fx+16,166,{t:t+4,wave:waving});pram(fx+36,166,'#2d6fd6')}
+  let fx=80;drawPerson(PEOPLE.william,fx,166,{t,wave:waving,poncho:1,sombrero:1});drawPerson(GF.bella,fx+19,166,{t:t+2,wave:waving,tagUp:6});
+  fx=134;drawPerson(PEOPLE.calle,fx,166,{t,wave:waving});drawPerson(GF.kajsa,fx+19,166,{t:t+3,wave:waving,tagUp:6});pram(fx+40,166,'#7a2d8f');nameTag('FREJA',fx+40,146);
+  fx=222;drawPerson(PEOPLE.buffe,fx,166,{t,wave:waving});drawPerson(GF.wilma,fx+19,166,{t:t+4,wave:waving,tagUp:6});pram(fx+40,166,'#2d6fd6');nameTag('ELTON',fx+40,146)}
 function Lineup(){return makeDialog(END_B,t=>lineupBg(t,true),()=>setScene(Credits()),{top:true})}
-function Credits(){let t=0;const L=['GUCCI GANG RETRO','','EN BERÄTTELSE OM','GABBE','OLLE','WILLIAM','DOGGE','ABEN','SEBBE','RILLE','CALLE','BUFFE','','MED','HELENA & UFFE','EVA & PER','NATTE','','TACK FÖR ATT DU SPELADE','','GUCCI GANG FÖR ALLTID'];
+function Credits(){let t=0;const L=['GUCCI GANG RETRO','','EN BERÄTTELSE OM','GABBE','OLLE','WILLIAM','DOGGE','ABEN','SEBBE','RILLE','CALLE','BUFFE','','MED','EMMA','MOA','ELLA','KAJSA & FREJA','WILMA & ELTON','BELLA','HELENA & UFFE','EVA & PER','NATTE','','TACK FÖR ATT DU SPELADE','','GUCCI GANG FÖR ALLTID'];
   return{update(dt){t+=dt;if(P.A&&t>2)setScene(Title())},draw(){lineupBg(t,true);R(0,0,W,H,'rgba(10,16,40,.66)');const y0=H-t*16;L.forEach((s,i)=>{const y=y0+i*12;if(y>-10&&y<H)T(s,160,y,i===0||i===L.length-1?7:5,i===0?'#ff9cc4':i===L.length-1?'#ffd23f':'#fff','center')});
     if(y0+L.length*12<70){logo(160,60,12)}if(t>2&&blink(t,1))T('TRYCK A',160,166,5,'#fff','center')}}}
 
