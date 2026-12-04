@@ -249,8 +249,7 @@ function bgHome(t,sad){room('#e6dccb','#a0805e');windowView(150,24,120,70,t,sad)
   R(30,112,90,22,'#5a6b8a');R(26,104,98,10,'#6b7c9a');R(26,112,8,22,'#6b7c9a');R(116,112,8,22,'#6b7c9a');R(48,106,14,8,'#e9c46a');
   R(150,140,60,5,'#6b4a2a');R(154,145,3,14,'#6b4a2a');R(203,145,3,14,'#6b4a2a');for(let i=0;i<4;i++)R(158+i*9,134,4,6,['#c0c0c0','#2fb36b','#c8102e','#c0c0c0'][i]);
   R(286,92,22,36,'#3f7a35');R(292,112,10,16,'#b5654a');circ(297,88,9,'#4a8a3d');if(sad){ctx.fillStyle='rgba(60,70,90,.25)';ctx.fillRect(0,0,W,H)}}
-function bgOlle(t){room('#c9d3dc','#9a7a5a');R(12,16,48,36,'#fff');R(13,17,46,34,'#c8102e');T('STÄLLEN',36,22,5,'#fff','center',null);T('OLLES EGET',36,32,2.8,'#fff','center',null);T('KLÄDMÄRKE',36,37,2.8,'#fff','center',null);T('BÄR DET MED STOLTHET',36,44,2,'#ffd23f','center',null);
-  R(258,96,52,2,'#888');R(259,98,1,30,'#888');R(308,98,1,30,'#888');for(let i=0;i<5;i++){const hx=262+i*9;R(hx+3,97,2,3,'#666');R(hx,100,8,14,['#e9e9e9','#111','#c8102e','#e9e9e9','#2f6fd6'][i]);R(hx+1,104,6,2,i===1?'#fff':'#c8102e')}R(256,116,56,9,'#111');T('STÄLLEN MERCH',284,118.5,3,'#fff','center',null);
+function bgOlle(t){room('#c9d3dc','#9a7a5a');R(14,18,40,28,'#fff');R(15,19,38,26,'#c8102e');T('STÄLLEN',34,26,4,'#fff','center',null);T('OLLES MÄRKE',34,35,2.6,'#fff','center',null);
   windowView(262,18,44,30,t,false);
   R(70,78,180,6,'#4a3a2e');R(76,84,4,44,'#4a3a2e');R(240,84,4,44,'#4a3a2e');
   for(let i=0;i<3;i++){const mx=86+i*52;R(mx,40,46,32,'#111');R(mx+2,42,42,26,'#5aa0e6');R(mx+2,58,42,10,'#3f8a3a');R(mx+4+((t*30+i*20)%36),48+i*3,3,3,'#e33');R(mx+20,52,1,5,'#fff');R(mx+18,54,5,1,'#fff');R(mx+20,72,6,6,'#333')}
@@ -349,11 +348,11 @@ const TREES=[112,232,358,466,612,728,860,986,1108];
 
 const LOCS=[
  {place:'GRANBERGARVÄGEN',who:'Olle',b:'hovsta',title:'OLLES GAMINGRUM',col:'#ffd23f',
-  desc:'Olle kan inte pausa. Rulla hans gamingstol och fånga Cola och Kexchoklad. STÄLLEN-hoodies ger bonus. Undvik grönsakerna!',
+  desc:'Olle kan inte pausa. Rulla hans gamingstol och fånga Cola och Kexchoklad. Undvik grönsakerna!',
   keys:[['LR','Rulla stolen']],goal:'Mål: 30 poäng',
   bg:t=>{bgOlle(t);olleChair(160);drawPerson(PEOPLE.olle,160,150,{t});olleSeat(160);drawPerson(PEOPLE.gabbe,228,152,{t,dir:-1})},
-  intro:[['olle','GABBE! Kom in, kom in. Akta sladdarna, de är bärande.'],['gabbe','Olle... det luktar som en Coca Cola-fabrik som har brunnit här inne.'],['olle','Det är doften av vinnare. Jag har inte rest mig ur stolen sen i tisdags.'],['gabbe','Och det står STÄLLEN på din tröja. Igen.'],['olle','Självklart! STÄLLEN är mitt eget klädmärke. Finns i alla storlekar, så länge det är L.'],['olle','Bär det med stolthet. Kolla merch-hängaren där borta, du får vänskapspris.'],['gabbe','Varför glänser tangentbordet?'],['olle','Sourcream-chips. Fettet ger bättre grepp om WASD.'],['olle','Lyssna nu: jag är mitt i en match och kan inte pausa. Kasta allt käk till mig!'],['olle','Cola och Kexchoklad, tack. Kommer det grönsaker så dör jag.']],
-  outro:[['olle','*RAAAP* ...förlåt. Det där var tre dagars kolsyra.'],['gabbe','Du droppar på tangentbordet, bror.'],['olle','Det är inte svett. Det är passion.'],['olle','Ta en Cola och en STÄLLEN-hoodie på vägen. Jag och Sebbe ska möta William på Max, häng med!']]},
+  intro:[['olle','GABBE! Kom in, kom in. Akta sladdarna, de är bärande.'],['gabbe','Olle... det luktar som en Coca Cola-fabrik som har brunnit här inne.'],['olle','Det är doften av vinnare. Jag har inte rest mig ur stolen sen i tisdags.'],['gabbe','Och det står STÄLLEN på din tröja. Igen.'],['olle','Självklart, det är mitt eget märke. Finns i alla storlekar, så länge det är L.'],['gabbe','Varför glänser tangentbordet?'],['olle','Sourcream-chips. Fettet ger bättre grepp om WASD.'],['olle','Lyssna nu: jag är mitt i en match och kan inte pausa. Kasta allt käk till mig!'],['olle','Cola och Kexchoklad, tack. Kommer det grönsaker så dör jag.']],
+  outro:[['olle','*RAAAP* ...förlåt. Det där var tre dagars kolsyra.'],['gabbe','Du droppar på tangentbordet, bror.'],['olle','Det är inte svett. Det är passion.'],['olle','Ta en Cola på vägen. Jag och Sebbe ska möta William på Max, häng med!']]},
  {place:'MAX',who:'William',b:'max',title:'WILLIAM PÅ MAX',col:'#5df2ff',
   desc:'Sebbe kastade en pommes på Olle men träffade en bråkstake. Nu blir fler och fler arga, och vissa hoppar ur en bil. Slå åt rätt håll när de kommer nära. Slår du i luften blir William snurrig en stund.',
   keys:[['L','Slå vänster'],['R','Slå höger']],goal:'Mål: 20 knockouts',
@@ -498,10 +497,9 @@ function GameWrap(i,replay){const L=LOCS[i];let g=new L.Game(),ph='help',t=0,rt=
 /* ---------- minigame 1: Olle ---------- */
 class OlleGame{constructor(){Object.assign(this,{state:'play',t:0,x:160,dir:0,score:0,goal:30,lives:3,items:[],sp:.6,fl:Floaters(),shake:0})}
   update(dt){this.t+=dt;const v=(K.R?1:0)-(K.L?1:0);this.dir=v;this.x=clamp(this.x+v*125*dt,18,302);
-    this.sp-=dt;if(this.sp<=0){this.sp=Math.max(.32,.85-this.score*.016);const r=Math.random();this.items.push({x:rand(16,304),y:-10,k:r<.46?'cola':r<.68?'kex':r<.76?'hood':r<.88?'broc':'mor',vy:rand(46,70)+this.score*1.6})}
+    this.sp-=dt;if(this.sp<=0){this.sp=Math.max(.32,.85-this.score*.016);const r=Math.random();this.items.push({x:rand(16,304),y:-10,k:r<.49?'cola':r<.72?'kex':r<.75?'hood':r<.88?'broc':'mor',vy:rand(46,70)+this.score*1.6})}
     for(const it of this.items){it.y+=it.vy*dt;if(!it.dead&&it.y>112&&it.y<138&&Math.abs(it.x-this.x)<15){it.dead=1;if(it.k==='cola'||it.k==='kex'||it.k==='hood'){const p=it.k==='hood'?3:it.k==='kex'?2:1;this.score+=p;sfx.coin();this.fl.add(it.k==='hood'?'+3 STÄLLEN-DROP!':it.k==='kex'?'+2 KEX!':'+1',it.x,it.y-8,it.k==='hood'?'#ff8fb8':'#ffe14d')}else{this.lives--;sfx.bad();this.shake=.3;this.fl.add(pick(['BLÄ!','GRÖNSAK?!','USCH!']),it.x,it.y-8,'#7dff6a')}}}
     this.items=this.items.filter(i=>!i.dead&&i.y<190);this.fl.upd(dt);this.shake-=dt;
-    this.promo=(this.promo||4)-dt;if(this.promo<=0){this.promo=rand(5,8);this.fl.add(pick(['KÖP STÄLLEN!','STÄLLEN: NU PÅ REA!','STÄLLEN.SE (snart)','BÄR STÄLLEN!']),this.x,96,'#ff8fb8')}
     if(this.score>=this.goal)this.state='win';else if(this.lives<=0)this.state='lose'}
   result(){return this.score+' poäng'}
   draw(){ctx.save();if(this.shake>0)ctx.translate(rand(-2,2),rand(-2,2));bgOlle(this.t);for(const it of this.items)drawItem(it.k,it.x,it.y);
