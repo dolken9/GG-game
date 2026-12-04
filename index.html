@@ -280,7 +280,7 @@ function bgDogge(t){room('#d6d0c2','#8a6a50');windowView(212,18,90,56,t,false);
   const dx=22+((t*12)%66);R(dx,46,6,2,'#2a0a0a');R(dx+2,44,2,2,'#2a0a0a');R(dx-2,45,2,1,'#2a0a0a');R(dx+6,45,2,1,'#2a0a0a');
   R(22,68,66,8,'#0008');T(['[Raid] TANK???','[Guild] Dogge?!','[Raid] wipe...','[Guild] AFK??'][Math.floor(t/2.5)%4],24,69.5,3,'#ffd23f','left',null);
   R(48,80,14,6,'#333');R(150,150,130,5,'#6b4a2a');R(156,155,3,25,'#6b4a2a');R(272,155,3,25,'#6b4a2a');
-  R(254,120,9,30,'#9fd0f5cc');R(256,114,5,6,'#9fd0f5cc');R(254,130,9,8,'#2f6fd6');T('H2O',258.5,132,2.6,'#fff','center',null);R(234,124,10,26,'#ff8a1f');R(236,118,6,6,'#ff8a1f');R(234,132,10,5,'#fff');
+  R(254,120,9,30,'#9fd0f5cc');R(256,114,5,6,'#9fd0f5cc');R(254,130,9,8,'#2f6fd6');T('H2O',258.5,132,2.6,'#fff','center',null);R(234,124,10,26,'#eef4ffcc');R(236,118,6,6,'#eef4ffcc');R(234,132,10,6,'#fff');T('V',239,133,4,'#1a1a3a','center',null);
   sign('DOGGES FÖRFEST',W/2,16,5,'#fff')}
 function bgClub(t){R(0,0,W,96,'#3d2b2b');for(let y=0;y<96;y+=6)for(let x=(y/6)%2*8;x<W;x+=16)R(x,y,15,5,'#4a3434');
   R(0,0,W,12,'#2a1e1e');for(let i=0;i<4;i++){const x0=50+i*72;ctx.save();ctx.globalAlpha=.12;ctx.fillStyle=['#ffd9a0','#ffb3c8','#b8d8ff','#ffd9a0'][i];ctx.beginPath();const a=Math.sin(t*.8+i*1.4)*.5;ctx.moveTo(x0,10);ctx.lineTo(x0+Math.sin(a-.15)*170,10+Math.cos(a-.15)*170);ctx.lineTo(x0+Math.sin(a+.15)*170,10+Math.cos(a+.15)*170);ctx.fill();ctx.restore();R(x0-3,8,6,4,'#222')}
@@ -360,10 +360,10 @@ const LOCS=[
   outro:[['william','...'],['gabbe','William? Allt okej?'],['william','Vet du vad, Gabbe? Jag skiter i allt det här. Örebro, Max, allt.'],['william','Jag drar till Mexiko. Flyget går om fyrtio minuter.'],['gabbe','Du har ju bara på dig en hoodie och ena skon!'],['william','Det är allt man behöver. ¡Adiós, amigo! Hälsa Dogge, han har förfest ikväll!']],
   after:back=>setScene(PlaneScene(back))},
  {place:'DOGGES',who:'Dogge',b:'dogge',title:'DOGGES FÖRFEST',col:'#7dff6a',
-  desc:'Vatten och läsk, exakt femtio-femtio. Håll inne A för att hälla vatten och släpp på strecket. Läsken fyller på resten. Sen sveper du.',
+  desc:'Vodka och vatten, exakt femtio-femtio. Håll inne A för att hälla vodka och släpp på strecket. Vattnet fyller på resten. Sen sveper du.',
   keys:[['A','Håll för att hälla']],goal:'Mål: 300 poäng på 5 drinkar',
   bg:t=>{bgDogge(t);drawPerson(PEOPLE.dogge,56,150,{t});drawPerson(PEOPLE.gabbe,190,150,{t,dir:-1})},
-  intro:[['dogge','Tyst, jag är mitt i en raid. ...okej, jag är AFK. Välkommen på förfest!'],['gabbe','Hur länge har du raidat?'],['dogge','Sen 2007 ungefär. Min paladin har bättre kondis än jag.'],['dogge','Regeln här är enkel: vatten och läsk, femtio-femtio. Inte mer, inte mindre. Det är vetenskap.'],['gabbe','Vatten? På en förfest?'],['dogge','Hydrering, Gabbe. Raiden börjar klockan sex imorgon.'],['dogge','Du häller, jag svarar guilden. Förstör du en drink blir det en officiell varning.']],
+  intro:[['dogge','Tyst, jag är mitt i en raid. ...okej, jag är AFK. Välkommen på förfest!'],['gabbe','Hur länge har du raidat?'],['dogge','Sen 2007 ungefär. Min paladin har bättre kondis än jag.'],['dogge','Regeln här är enkel: vodka upp till hälften, resten vatten. Femtio-femtio. Det är vetenskap.'],['gabbe','Vodka och vatten? Inte ens läsk?'],['dogge','Läsk är för casuals. Vatten ger hydrering, raiden börjar klockan sex imorgon.'],['dogge','Du häller, jag svarar guilden. Förstör du en drink blir det en officiell varning.']],
   outro:[['dogge','Perfekt balans. Som en välspecad paladin.'],['gabbe','Ska du inte med till stan?'],['dogge','Kan inte, guilden har wipeat fyra gånger utan mig. Men Aben DJ:ar på Stora ikväll. Gå och kolla, det blir kaos.']]},
  {place:'STORA ÖREBRO',who:'Aben',b:'stora',title:'ABEN PÅ STORA',col:'#ffa64d',
   desc:'Aben jagar nummer på dansgolvet, men han är också DJ. Spring tillbaka till DJ-båset innan låten tar slut, annars blir vakterna sura.',
@@ -384,7 +384,7 @@ const LOCS=[
   intro:[['rille','Gabbe?! Vad fan gör du vid fronten?'],['gabbe','Du har inte svarat i gruppchatten på tre veckor.'],['rille','Jag har varit lite upptagen med att försvara landet.'],['rille','Ryssarna försöker ta sig över linjen. Ta ett gevär och ställ dig bakom sandsäckarna. Vi håller tills förstärkningen kommer!']],
   outro:[['rille','Linjen håller! Nu kan jag äntligen svara i gruppchatten.'],['sys','*Rille skrev i Gucci Gang: "haha"*'],['gabbe','Tre veckor och det blev "haha".'],['rille','Spara energi. Gå till Calle förresten, han har LAN hos Helena och Uffe. Hela gänget är där.']]},
  {place:'HELENA & UFFES',who:'Calle',b:'lan',title:'LAN HOS CALLE',col:'#d59bff',
-  desc:'Turneringsfinal! Calle visar taktiken som en serie pilar på storbildsskärmen. Kom ihåg ordningen och tryck in den. Varje runda blir taktiken längre och snabbare.',
+  desc:'Turneringsfinal! Calle visar taktiken som en serie pilar på storbildsskärmen. Kom ihåg ordningen på de tre pilarna och tryck in dem.',
   keys:[['LURD','Upprepa taktiken']],goal:'Mål: vinn 4 rundor',
   bg:t=>{bgLan(t);sign('CALLES TAKTIK',160,40,6,'#fff');lanCrew(t,[{i:0,s:'ALI ALI ALI!',t:(t%5)<1.4?.5:0},{i:3,s:'HE HE HE!',t:((t+2.5)%5)<1.4?.5:0},{i:6,s:'RUSH B!',t:((t+1.2)%5)<1.4?.5:0}],false);drawPerson(PEOPLE.helena,282,150,{t,tagUp:6});drawPerson(PEOPLE.uffe,302,150,{t})},
   intro:[['helena','Hej Gabbe! Alla är i källaren. De har varit där sen i fredags.'],['uffe','Säg till Calle att jag vill ha tillbaka min förlängningssladd.'],['calle','GABBE! Nu är hela gänget här. Till och med William, på videosamtal från Mexiko.'],['william','¡Hola! Wifi:n här är bättre än i Uffes källare.'],['olle','ALI ALI ALI!'],['dogge','HE HE HE!'],['buffe','RUSH B! RUSH B!'],['calle','Det är turneringsfinal. Jag visar taktiken på storbildsskärmen, du kör exakt som jag säger. Inga egna idéer.'],['helena','Det finns köttbullar uppe om ni blir hungriga!']],
@@ -544,18 +544,18 @@ class DoggeGame{constructor(){Object.assign(this,{state:'play',t:0,r:0,N:5,fill:
     if(this.ph==='ready'){if(K.A&&this.pt>.35){this.ph='pour';this.pt=0}}
     else if(this.ph==='pour'){this.fill+=sp*dt;if(Math.floor(this.pt*10)!==Math.floor((this.pt-dt)*10))tone(280+this.fill*500,.05,'sine',.03);
       if(!K.A||this.fill>=1){this.fill=Math.min(1,this.fill);this.mix=this.fill;this.ph='mix';this.pt=0;const pts=Math.max(0,Math.round(100-Math.abs(this.fill-.5)*400));this.score+=pts;
-        const gr=pts>=90?'PERFEKT!':pts>=70?'BRA!':pts>=40?'OKEJ...':this.fill>.5?'FÖR UTSPÄTT!':'FÖR SÖTT!';this.fl.add(gr+' +'+pts,200,58,pts>=70?'#7dff6a':pts>=40?'#ffe14d':'#ff5f5f');pts>=70?sfx.coin():sfx.bad()}}
+        const gr=pts>=90?'PERFEKT!':pts>=70?'BRA!':pts>=40?'OKEJ...':this.fill>.5?'FÖR STARKT!':'FÖR SVAGT!';this.fl.add(gr+' +'+pts,200,58,pts>=70?'#7dff6a':pts>=40?'#ffe14d':'#ff5f5f');pts>=70?sfx.coin():sfx.bad()}}
     else if(this.ph==='mix'){this.mix=this.fill+(1-this.fill)*Math.min(1,this.pt/.8);if(this.pt>1.1){this.ph='svep';this.pt=0;noise(.25,.05,800)}}
     else if(this.ph==='svep'){if(this.pt>1){this.r++;this.fill=0;this.mix=0;if(this.r>=this.N)this.state=this.score>=300?'win':'lose';else{this.ph='ready';this.pt=0}}}}
   result(){return this.score+' poäng (300 krävs)'}
   draw(){const t=this.t;bgDogge(t);drawPerson(PEOPLE.dogge,56,150,{t});
     const gx=200,gb=148,gh=72;let k=1;if(this.ph==='svep')k=Math.max(0,1-this.pt*1.2);const lift=this.ph==='svep'?Math.min(1,this.pt*3)*-12:0;
     ctx.save();ctx.translate(0,lift);ctx.beginPath();ctx.moveTo(gx-14,gb);ctx.lineTo(gx+14,gb);ctx.lineTo(gx+18,gb-gh);ctx.lineTo(gx-18,gb-gh);ctx.closePath();ctx.fillStyle='rgba(255,255,255,.25)';ctx.fill();ctx.save();ctx.clip();
-    const v=this.fill*k,m=(this.ph==='mix'||this.ph==='svep'?this.mix:this.fill)*k;R(gx-20,gb-m*gh,40,(m-v)*gh,'#ff8a1f');R(gx-20,gb-v*gh,40,v*gh,'rgba(150,205,245,.85)');ctx.restore();
+    const v=this.fill*k,m=(this.ph==='mix'||this.ph==='svep'?this.mix:this.fill)*k;R(gx-20,gb-m*gh,40,(m-v)*gh,'rgba(120,190,245,.75)');R(gx-20,gb-v*gh,40,v*gh,'rgba(240,246,255,.92)');ctx.restore();
     ctx.strokeStyle='#5a6a7a';ctx.lineWidth=1;ctx.stroke();R(gx-14,gb,28,3,'#ffffff88');ctx.restore();
     ctx.setLineDash([3,2]);ctx.strokeStyle='#e8344f';ctx.beginPath();ctx.moveTo(gx-26,gb-gh/2);ctx.lineTo(gx+26,gb-gh/2);ctx.stroke();ctx.setLineDash([]);T('50%',gx+28,gb-gh/2-3,4.5,'#e8344f','left','#fff');
-    if(this.ph==='pour'){ctx.save();ctx.translate(gx-14,gb-gh-14);ctx.rotate(2.3);R(-5,-12,10,24,'#9fd0f5dd');R(-3,-18,6,6,'#9fd0f5dd');R(-5,-4,10,6,'#2f6fd6');ctx.restore();R(gx-1,gb-gh-6,2,gh*(1-this.fill)+6,'rgba(150,205,245,.9)')}
-    if(this.ph==='mix'&&this.pt<.8){ctx.save();ctx.translate(gx+14,gb-gh-14);ctx.rotate(-2.3);R(-5,-12,10,24,'#ff8a1f');R(-3,-18,6,6,'#ff8a1f');ctx.restore();R(gx,gb-gh-6,2,gh*(1-this.mix)+6,'#ff8a1f')}
+    if(this.ph==='pour'){ctx.save();ctx.translate(gx-14,gb-gh-14);ctx.rotate(2.3);R(-5,-12,10,24,'#eef4ffdd');R(-3,-18,6,6,'#eef4ffdd');R(-5,-4,10,6,'#fff');ctx.restore();R(gx-1,gb-gh-6,2,gh*(1-this.fill)+6,'rgba(240,246,255,.95)')}
+    if(this.ph==='mix'&&this.pt<.8){ctx.save();ctx.translate(gx+14,gb-gh-14);ctx.rotate(-2.3);R(-5,-12,10,24,'#9fd0f5dd');R(-3,-18,6,6,'#9fd0f5dd');R(-5,-4,10,6,'#2f6fd6');ctx.restore();R(gx,gb-gh-6,2,gh*(1-this.mix)+6,'rgba(120,190,245,.85)')}
     if(this.ph==='svep')T('SVEP!',gx,40,10,'#ffd23f','center');
     if(this.ph==='ready'&&blink(t,1.5))T('HÅLL A FÖR ATT HÄLLA',gx,28,5,'#fff','center');if(this.ph==='pour')T('SLÄPP VID 50%!',gx,28,5,'#ffd23f','center');
     this.fl.draw();hud();T('DRINK '+Math.min(this.r+1,this.N)+'/'+this.N,5,4,5.5,'#7dff6a');T('POÄNG '+this.score+'/300',W-5,4,5.5,'#ffe14d','right')}}
@@ -633,8 +633,8 @@ LOCS[5].Game=RilleGame;
 /* ---------- minigame 7: LAN (taktikminne) ---------- */
 const CHANTS=['ALI ALI ALI!','HE HE HE!','RUSH B!','RUSH B, DON\'T STOP!','HEADSHOT!','FLASHA UT!','PLANTA BOMBEN!','DEFUSA!','ECO-RUNDA!','FORCE BUY!','AWP:N ÄR MIN!','1 KVAR, LOW HP!','NICE CLUTCH!','GG EZ!','TA MID!','NADE UT!'],DIRF={L:392,U:523,R:659,D:330},DIRC={L:'#e8344f',U:'#2f9e44',R:'#2f6fd6',D:'#f08c00'};
 class LanGame{constructor(){Object.assign(this,{state:'play',t:0,round:0,N:4,lives:3,seq:[],ph:'show',i:0,pt:0,fl:Floaters(),bub:[],nb:rand(1.5,3),lit:null,lastK:-1,fk:null,ft:0});this.newSeq()}
-  newSeq(){this.seq=Array.from({length:4+this.round*2},()=>pick(['L','U','R','D']));this.ph='show';this.i=0;this.pt=-.6;this.lastK=-1}
-  step(){return Math.max(.36,.62-this.round*.06)}
+  newSeq(){this.seq=Array.from({length:3},()=>pick(['L','U','R','D']));this.ph='show';this.i=0;this.pt=-.6;this.lastK=-1}
+  step(){return .62}
   update(dt){this.t+=dt;this.pt+=dt;this.ft-=dt;this.fl.upd(dt);
     this.nb-=dt;if(this.nb<=0){this.nb=rand(3,6.5);const chant=Math.random()<.4;const s=chant?Math.floor(Math.random()*2):2+Math.floor(Math.random()*(CHANTS.length-2));const n=chant?2+Math.floor(Math.random()*2):1;[0,1,2,3,5,6].sort(()=>Math.random()-.5).slice(0,n).forEach((i,k)=>this.bub.push({i,s:CHANTS[s],t:-k*.3}));if(chant)sfx.chant(s);else tone(520,.08,'square',.03)}
     for(const b of this.bub)b.t+=dt;this.bub=this.bub.filter(b=>b.t<1.5);
