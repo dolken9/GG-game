@@ -249,7 +249,8 @@ function bgHome(t,sad){room('#e6dccb','#a0805e');windowView(150,24,120,70,t,sad)
   R(30,112,90,22,'#5a6b8a');R(26,104,98,10,'#6b7c9a');R(26,112,8,22,'#6b7c9a');R(116,112,8,22,'#6b7c9a');R(48,106,14,8,'#e9c46a');
   R(150,140,60,5,'#6b4a2a');R(154,145,3,14,'#6b4a2a');R(203,145,3,14,'#6b4a2a');for(let i=0;i<4;i++)R(158+i*9,134,4,6,['#c0c0c0','#2fb36b','#c8102e','#c0c0c0'][i]);
   R(286,92,22,36,'#3f7a35');R(292,112,10,16,'#b5654a');circ(297,88,9,'#4a8a3d');if(sad){ctx.fillStyle='rgba(60,70,90,.25)';ctx.fillRect(0,0,W,H)}}
-function bgOlle(t){room('#c9d3dc','#9a7a5a');R(14,18,40,28,'#fff');R(15,19,38,26,'#1b1537');T('STÄLLEN',34,29,4,'#ff4fa3','center',null);
+function bgOlle(t){room('#c9d3dc','#9a7a5a');R(12,16,48,36,'#fff');R(13,17,46,34,'#c8102e');T('STÄLLEN',36,22,5,'#fff','center',null);T('OLLES EGET',36,32,2.8,'#fff','center',null);T('KLÄDMÄRKE',36,37,2.8,'#fff','center',null);T('BÄR DET MED STOLTHET',36,44,2,'#ffd23f','center',null);
+  R(258,96,52,2,'#888');R(259,98,1,30,'#888');R(308,98,1,30,'#888');for(let i=0;i<5;i++){const hx=262+i*9;R(hx+3,97,2,3,'#666');R(hx,100,8,14,['#e9e9e9','#111','#c8102e','#e9e9e9','#2f6fd6'][i]);R(hx+1,104,6,2,i===1?'#fff':'#c8102e')}R(256,116,56,9,'#111');T('STÄLLEN MERCH',284,118.5,3,'#fff','center',null);
   windowView(262,18,44,30,t,false);
   R(70,78,180,6,'#4a3a2e');R(76,84,4,44,'#4a3a2e');R(240,84,4,44,'#4a3a2e');
   for(let i=0;i<3;i++){const mx=86+i*52;R(mx,40,46,32,'#111');R(mx+2,42,42,26,'#5aa0e6');R(mx+2,58,42,10,'#3f8a3a');R(mx+4+((t*30+i*20)%36),48+i*3,3,3,'#e33');R(mx+20,52,1,5,'#fff');R(mx+18,54,5,1,'#fff');R(mx+20,72,6,6,'#333')}
@@ -260,6 +261,7 @@ function bgOlle(t){room('#c9d3dc','#9a7a5a');R(14,18,40,28,'#fff');R(15,19,38,26
 function drawItem(k,x,y){x=Math.round(x);y=Math.round(y);
   if(k==='cola'){R(x-2,y-5,5,10,'#c8102e');R(x-1,y-8,3,3,'#c8102e');R(x-1,y-9,3,1,'#222');R(x-2,y-2,5,2,'#fff');R(x-1,y-4,1,7,'#ff6b6b')}
   else if(k==='kex'){R(x-7,y-3,14,7,'#c8102e');R(x-7,y-3,2,7,'#ddd');R(x+5,y-3,2,7,'#ddd');R(x-4,y-1,8,3,'#ffd23f');R(x-3,y,6,1,'#7b4a26')}
+  else if(k==='hood'){R(x-6,y-5,12,10,'#e9e9e9');R(x-8,y-4,2,8,'#e9e9e9');R(x+6,y-4,2,8,'#e9e9e9');R(x-2,y-6,4,2,'#ccc');R(x-5,y-1,10,2,'#c8102e')}
   else if(k==='broc'){R(x-1,y,3,6,'#4a9a3a');circ(x-2,y-1,3,'#2f8f2f');circ(x+3,y-1,3,'#2f8f2f');circ(x,y-3,3,'#3aa83a')}
   else{ctx.fillStyle='#ff8a1f';ctx.beginPath();ctx.moveTo(x-3,y-4);ctx.lineTo(x+3,y-4);ctx.lineTo(x,y+7);ctx.fill();R(x-2,y-7,1,3,'#2fb36b');R(x,y-8,1,4,'#2fb36b');R(x+2,y-7,1,3,'#2fb36b')}}
 function olleChair(x){R(x-7,124,14,18,'#151515');R(x-7,124,1,18,'#e8344f');R(x+6,124,1,18,'#e8344f')}
@@ -347,11 +349,11 @@ const TREES=[112,232,358,466,612,728,860,986,1108];
 
 const LOCS=[
  {place:'GRANBERGARVÄGEN',who:'Olle',b:'hovsta',title:'OLLES GAMINGRUM',col:'#ffd23f',
-  desc:'Olle kan inte pausa. Rulla hans gamingstol och fånga Cola och Kexchoklad. Undvik grönsakerna!',
+  desc:'Olle kan inte pausa. Rulla hans gamingstol och fånga Cola och Kexchoklad. STÄLLEN-hoodies ger bonus. Undvik grönsakerna!',
   keys:[['LR','Rulla stolen']],goal:'Mål: 30 poäng',
   bg:t=>{bgOlle(t);olleChair(160);drawPerson(PEOPLE.olle,160,150,{t});olleSeat(160);drawPerson(PEOPLE.gabbe,228,152,{t,dir:-1})},
-  intro:[['olle','GABBE! Kom in, kom in. Akta sladdarna, de är bärande.'],['gabbe','Olle... det luktar som en Coca Cola-fabrik som har brunnit här inne.'],['olle','Det är doften av vinnare. Jag har inte rest mig ur stolen sen i tisdags.'],['gabbe','Och det står STÄLLEN på din tröja. Igen.'],['olle','Jag har sju likadana.'],['gabbe','Varför glänser tangentbordet?'],['olle','Sourcream-chips. Fettet ger bättre grepp om WASD.'],['olle','Lyssna nu: jag är mitt i en match och kan inte pausa. Kasta allt käk till mig!'],['olle','Cola och Kexchoklad, tack. Kommer det grönsaker så dör jag.']],
-  outro:[['olle','*RAAAP* ...förlåt. Det där var tre dagars kolsyra.'],['gabbe','Du droppar på tangentbordet, bror.'],['olle','Det är inte svett. Det är passion.'],['olle','Ta en Cola på vägen. Jag och Sebbe ska möta William på Max, häng med!']]},
+  intro:[['olle','GABBE! Kom in, kom in. Akta sladdarna, de är bärande.'],['gabbe','Olle... det luktar som en Coca Cola-fabrik som har brunnit här inne.'],['olle','Det är doften av vinnare. Jag har inte rest mig ur stolen sen i tisdags.'],['gabbe','Och det står STÄLLEN på din tröja. Igen.'],['olle','Självklart! STÄLLEN är mitt eget klädmärke. Finns i alla storlekar, så länge det är L.'],['olle','Bär det med stolthet. Kolla merch-hängaren där borta, du får vänskapspris.'],['gabbe','Varför glänser tangentbordet?'],['olle','Sourcream-chips. Fettet ger bättre grepp om WASD.'],['olle','Lyssna nu: jag är mitt i en match och kan inte pausa. Kasta allt käk till mig!'],['olle','Cola och Kexchoklad, tack. Kommer det grönsaker så dör jag.']],
+  outro:[['olle','*RAAAP* ...förlåt. Det där var tre dagars kolsyra.'],['gabbe','Du droppar på tangentbordet, bror.'],['olle','Det är inte svett. Det är passion.'],['olle','Ta en Cola och en STÄLLEN-hoodie på vägen. Jag och Sebbe ska möta William på Max, häng med!']]},
  {place:'MAX',who:'William',b:'max',title:'WILLIAM PÅ MAX',col:'#5df2ff',
   desc:'Sebbe kastade en pommes på Olle men träffade en bråkstake. Nu blir fler och fler arga, och vissa hoppar ur en bil. Slå åt rätt håll när de kommer nära. Slår du i luften blir William snurrig en stund.',
   keys:[['L','Slå vänster'],['R','Slå höger']],goal:'Mål: 20 knockouts',
@@ -362,7 +364,7 @@ const LOCS=[
  {place:'DOGGES',who:'Dogge',b:'dogge',title:'DOGGES FÖRFEST',col:'#7dff6a',
   desc:'Vodka och vatten, exakt femtio-femtio. Håll inne A för att hälla vodka och släpp på strecket. Vattnet fyller på resten. Sen sveper du.',
   keys:[['A','Håll för att hälla']],goal:'Mål: 300 poäng på 5 drinkar',
-  bg:t=>{bgDogge(t);drawPerson(PEOPLE.dogge,56,150,{t});drawPerson(PEOPLE.gabbe,190,150,{t,dir:-1})},
+  bg:t=>{bgDogge(t);drawPerson(PEOPLE.dogge,60,160,{t,s:1.6});drawPerson(PEOPLE.gabbe,190,150,{t,dir:-1})},
   intro:[['dogge','Tyst, jag är mitt i en raid. ...okej, jag är AFK. Välkommen på förfest!'],['gabbe','Hur länge har du raidat?'],['dogge','Sen 2007 ungefär. Min paladin har bättre kondis än jag.'],['dogge','Regeln här är enkel: vodka upp till hälften, resten vatten. Femtio-femtio. Det är vetenskap.'],['gabbe','Vodka och vatten? Inte ens läsk?'],['dogge','Läsk är för casuals. Vatten ger hydrering, raiden börjar klockan sex imorgon.'],['dogge','Du häller, jag svarar guilden. Förstör du en drink blir det en officiell varning.']],
   outro:[['dogge','Perfekt balans. Som en välspecad paladin.'],['gabbe','Ska du inte med till stan?'],['dogge','Kan inte, guilden har wipeat fyra gånger utan mig. Men Aben DJ:ar på Stora ikväll. Gå och kolla, det blir kaos.']]},
  {place:'STORA ÖREBRO',who:'Aben',b:'stora',title:'ABEN PÅ STORA',col:'#ffa64d',
@@ -404,7 +406,7 @@ const LOCS=[
 ];
 const INTRO=[['gabbe','Fan vad tyst det är i lägenheten...'],['gabbe','Ingen har hörts av i gruppchatten på hela dagen. Det här duger inte.'],['gabbe','Dags att samla Gucci Gang. Första stopp: Olle på Granbergarvägen.'],['sys','Gå med piltangenterna. Tryck upp eller A vid en dörr för att gå in.']];
 const END_A=[['gabbe','Hemma igen.'],['gabbe','Det är så tyst här.'],['gabbe','Förr var vi alltid tillsammans. Varje helg. Varje kväll.'],['gabbe','Nu har alla sina egna liv. William är i Mexiko, Calle och Buffe har barn...'],['gabbe','De gamla goda tiderna är över.'],['sys','*Någon ropar nerifrån gatan. Gabbe går ut.*']];
-const END_B=[['william','¡HOLA GABBE! Jag flög hem från Mexiko bara för det här!'],['calle','Kajsa och jag måste hem och byta Frejas blöja snart, men vi ville säga hej!'],['buffe','Samma här. Wilma säger att Elton äntligen sover.'],['olle','Jag har med mig en Cola till dig!'],['dogge','Raiden börjar åtta. Var inte sen.'],['sebbe','BRYNÄS FÖR ALLTID!'],['aben','Jag är fortfarande singel, om nån undrar.'],['rille','Jag med. Gruppchatten är mitt enda förhållande.'],['gabbe','Det är inte över. Det har bara ändrats lite.'],['gabbe','GUCCI GANG FÖR ALLTID!']];
+const END_B=[['william','¡HOLA GABBE! Jag flög hem från Mexiko bara för det här!'],['calle','Kajsa och jag måste hem och byta Frejas blöja snart, men vi ville säga hej!'],['buffe','Samma här. Wilma säger att Elton äntligen sover.'],['olle','Jag har med mig en Cola till dig! Och en ny STÄLLEN-hoodie, höstkollektionen.'],['dogge','Raiden börjar åtta. Var inte sen.'],['sebbe','BRYNÄS FÖR ALLTID!'],['aben','Jag är fortfarande singel, om nån undrar.'],['rille','Jag med. Gruppchatten är mitt enda förhållande.'],['gabbe','Det är inte över. Det har bara ändrats lite.'],['gabbe','GUCCI GANG FÖR ALLTID!']];
 const LYR=['Yo, det är Gabbe på micken, ni vet vem fan jag är','Blond och tatuerad, varenda muskel är på riktigt här','Gucci Gang i Örebro, vi äger hela jävla stan','Olle svettas Coca Cola, William stack till Mexiko, fan','Dogge häller femtio-femtio, sen wipear han sin raid','Aben jagar nummer men går hem ensam, aj aj aj','Sebbe skriker på domarn, Fireball rakt i blodet','Rille krigar vid fronten, Calle LANar med Uffes jävla sladd','Buffe och hans polare med bensin, ring för fan brandkåren nu','Gucci Gang för alltid, och ni andra kan dra åt helvete!'];
 
 /* ---------- save ---------- */
@@ -472,6 +474,7 @@ function drawBuilding(b,t,isT){const{x,w,h}=b,top=150-h,cx=dx(b);
   if(b.type==='club'){R(cx-26,146,52,1,'#c8102e');for(let i=-24;i<=24;i+=12)R(cx+i,140,1,8,'#b8a040')}
   if(b.type==='war'){R(x+10,top+10,14,10,'#3a3a3a');R(x+60,top+24,18,12,'#3a3a3a');R(x+w-12,top,12,8,'#aeb9c3');for(let i=0;i<6;i++)R(x+i*16,142,14,8,'#a8966a');ctx.globalAlpha=.4;circ(x+20+Math.sin(t)*4,top-8-((t*8)%20),6,'#888');ctx.globalAlpha=1;R(x+w-8,top-14,1,14,'#555');flagSE(x+w-7,top-14,9,6,t)}
   if(b.id==='hovsta')R(x+8,top+38,10,6,`hsl(${(t*120)%360},80%,60%)`);
+  if(b.id==='dogge'){R(x+12,top-16,2,16,'#555');R(x+w-14,top-16,2,16,'#555');R(x+4,top-34,w-8,18,'#c8102e');R(x+4,top-34,w-8,2,'#fff');T('STÄLLEN',cx,top-31,6,'#fff','center','#7a0a18');T('OLLES KLÄDMÄRKE',cx,top-23,3.2,'#ffd23f','center',null)}
   if(b.id==='sebbe'){R(x+w-14,top+10,10,7,'#f7d117');R(x+w-14,top+12,10,2,'#111');R(x+w-15,top+8,1,14,'#888')}
   R(cx-6,132,12,18,'#5a3a2a');R(cx-7,131,14,1,'#3a2418');R(cx-5,134,10,6,'#8fb3cc88');R(cx+3,142,1,2,'#d9b85c');R(cx-8,150,16,1,'#999');
   if(b.type!=='max'){const s=Math.min(6,(w-14)/(b.sign.length*1.05));const sy=b.type==='villa'?122:top+4;const bw=b.sign.length*s*1.05+8;R(cx-bw/2,sy-2,bw,s+4,'#263238');R(cx-bw/2,sy-2,bw,1,'#455a64');T(b.sign,cx,sy,s,isT?'#ffd23f':'#fff','center',null)}
@@ -495,9 +498,10 @@ function GameWrap(i,replay){const L=LOCS[i];let g=new L.Game(),ph='help',t=0,rt=
 /* ---------- minigame 1: Olle ---------- */
 class OlleGame{constructor(){Object.assign(this,{state:'play',t:0,x:160,dir:0,score:0,goal:30,lives:3,items:[],sp:.6,fl:Floaters(),shake:0})}
   update(dt){this.t+=dt;const v=(K.R?1:0)-(K.L?1:0);this.dir=v;this.x=clamp(this.x+v*125*dt,18,302);
-    this.sp-=dt;if(this.sp<=0){this.sp=Math.max(.32,.85-this.score*.016);const r=Math.random();this.items.push({x:rand(16,304),y:-10,k:r<.5?'cola':r<.74?'kex':r<.88?'broc':'mor',vy:rand(46,70)+this.score*1.6})}
-    for(const it of this.items){it.y+=it.vy*dt;if(!it.dead&&it.y>112&&it.y<138&&Math.abs(it.x-this.x)<15){it.dead=1;if(it.k==='cola'||it.k==='kex'){const p=it.k==='kex'?2:1;this.score+=p;sfx.coin();this.fl.add(it.k==='kex'?'+2 KEX!':'+1',it.x,it.y-8,'#ffe14d')}else{this.lives--;sfx.bad();this.shake=.3;this.fl.add(pick(['BLÄ!','GRÖNSAK?!','USCH!']),it.x,it.y-8,'#7dff6a')}}}
+    this.sp-=dt;if(this.sp<=0){this.sp=Math.max(.32,.85-this.score*.016);const r=Math.random();this.items.push({x:rand(16,304),y:-10,k:r<.46?'cola':r<.68?'kex':r<.76?'hood':r<.88?'broc':'mor',vy:rand(46,70)+this.score*1.6})}
+    for(const it of this.items){it.y+=it.vy*dt;if(!it.dead&&it.y>112&&it.y<138&&Math.abs(it.x-this.x)<15){it.dead=1;if(it.k==='cola'||it.k==='kex'||it.k==='hood'){const p=it.k==='hood'?3:it.k==='kex'?2:1;this.score+=p;sfx.coin();this.fl.add(it.k==='hood'?'+3 STÄLLEN-DROP!':it.k==='kex'?'+2 KEX!':'+1',it.x,it.y-8,it.k==='hood'?'#ff8fb8':'#ffe14d')}else{this.lives--;sfx.bad();this.shake=.3;this.fl.add(pick(['BLÄ!','GRÖNSAK?!','USCH!']),it.x,it.y-8,'#7dff6a')}}}
     this.items=this.items.filter(i=>!i.dead&&i.y<190);this.fl.upd(dt);this.shake-=dt;
+    this.promo=(this.promo||4)-dt;if(this.promo<=0){this.promo=rand(5,8);this.fl.add(pick(['KÖP STÄLLEN!','STÄLLEN: NU PÅ REA!','STÄLLEN.SE (snart)','BÄR STÄLLEN!']),this.x,96,'#ff8fb8')}
     if(this.score>=this.goal)this.state='win';else if(this.lives<=0)this.state='lose'}
   result(){return this.score+' poäng'}
   draw(){ctx.save();if(this.shake>0)ctx.translate(rand(-2,2),rand(-2,2));bgOlle(this.t);for(const it of this.items)drawItem(it.k,it.x,it.y);
@@ -548,7 +552,7 @@ class DoggeGame{constructor(){Object.assign(this,{state:'play',t:0,r:0,N:5,fill:
     else if(this.ph==='mix'){this.mix=this.fill+(1-this.fill)*Math.min(1,this.pt/.8);if(this.pt>1.1){this.ph='svep';this.pt=0;noise(.25,.05,800)}}
     else if(this.ph==='svep'){if(this.pt>1){this.r++;this.fill=0;this.mix=0;if(this.r>=this.N)this.state=this.score>=300?'win':'lose';else{this.ph='ready';this.pt=0}}}}
   result(){return this.score+' poäng (300 krävs)'}
-  draw(){const t=this.t;bgDogge(t);drawPerson(PEOPLE.dogge,56,150,{t});
+  draw(){const t=this.t;bgDogge(t);drawPerson(PEOPLE.dogge,60,160,{t,s:1.6,talk:this.ph==='pour'});
     const gx=200,gb=148,gh=72;let k=1;if(this.ph==='svep')k=Math.max(0,1-this.pt*1.2);const lift=this.ph==='svep'?Math.min(1,this.pt*3)*-12:0;
     ctx.save();ctx.translate(0,lift);ctx.beginPath();ctx.moveTo(gx-14,gb);ctx.lineTo(gx+14,gb);ctx.lineTo(gx+18,gb-gh);ctx.lineTo(gx-18,gb-gh);ctx.closePath();ctx.fillStyle='rgba(255,255,255,.25)';ctx.fill();ctx.save();ctx.clip();
     const v=this.fill*k,m=(this.ph==='mix'||this.ph==='svep'?this.mix:this.fill)*k;R(gx-20,gb-m*gh,40,(m-v)*gh,'rgba(120,190,245,.75)');R(gx-20,gb-v*gh,40,v*gh,'rgba(240,246,255,.92)');ctx.restore();
@@ -726,7 +730,7 @@ function lineupBg(t,waving){sky(t,150);orebro(200,134,.4);hills(300,136);R(0,146
   fx=134;drawPerson(PEOPLE.calle,fx,166,{t,wave:waving});drawPerson(GF.kajsa,fx+19,166,{t:t+3,wave:waving,tagUp:6});pram(fx+40,166,'#7a2d8f');nameTag('FREJA',fx+40,146);
   fx=222;drawPerson(PEOPLE.buffe,fx,166,{t,wave:waving});drawPerson(GF.wilma,fx+19,166,{t:t+4,wave:waving,tagUp:6});pram(fx+40,166,'#2d6fd6');nameTag('ELTON',fx+40,146)}
 function Lineup(){return makeDialog(END_B,t=>lineupBg(t,true),()=>setScene(Credits()),{top:true})}
-function Credits(){let t=0;const L=['GUCCI GANG RETRO','','EN BERÄTTELSE OM','GABBE','OLLE','WILLIAM','DOGGE','ABEN','SEBBE','RILLE','CALLE','BUFFE','','MED','EMMA','MOA','ELLA','KAJSA & FREJA','WILMA & ELTON','BELLA','HELENA & UFFE','EVA & PER','NATTE','','TACK FÖR ATT DU SPELADE','','GUCCI GANG FÖR ALLTID'];
+function Credits(){let t=0;const L=['GUCCI GANG RETRO','','EN BERÄTTELSE OM','GABBE','OLLE','WILLIAM','DOGGE','ABEN','SEBBE','RILLE','CALLE','BUFFE','','KLÄDER','STÄLLEN – OLLES EGET MÄRKE','','MED','EMMA','MOA','ELLA','KAJSA & FREJA','WILMA & ELTON','BELLA','HELENA & UFFE','EVA & PER','NATTE','','TACK FÖR ATT DU SPELADE','','GUCCI GANG FÖR ALLTID'];
   return{update(dt){t+=dt;if(P.A&&t>2)setScene(Title())},draw(){lineupBg(t,true);R(0,0,W,H,'rgba(10,16,40,.66)');const y0=H-t*16;L.forEach((s,i)=>{const y=y0+i*12;if(y>-10&&y<H)T(s,160,y,i===0||i===L.length-1?7:5,i===0?'#ff9cc4':i===L.length-1?'#ffd23f':'#fff','center')});
     if(y0+L.length*12<70){logo(160,60,12)}if(t>2&&blink(t,1))T('TRYCK A',160,166,5,'#fff','center')}}}
 
@@ -740,7 +744,7 @@ function Title(){let t=0,sel=0;const crew=['gabbe','olle','william','dogge','abe
       const opts=prog>0?[prog>=9?'FORTSÄTT (SLUTET)':'FORTSÄTT ('+prog+'/9)','NYTT SPEL']:['STARTA'];
       panel(96,72,128,opts.length*12+22);
       opts.forEach((o,i)=>{const y=78+i*12;if(i===sel)arrowTri('R',106,y+2.5,2.5,'#ffd23f');T(o,164,y,5.5,i===sel?'#ffd23f':'#fff','center')});
-      if(blink(t,1))T('TRYCK A / ENTER',160,80+opts.length*12,4.5,'#c8d4ff','center',null);T('M = LJUD AV/PÅ',W-4,H-7,3.5,'#14213d','right',null)}}}
+      if(blink(t,1))T('TRYCK A / ENTER',160,80+opts.length*12,4.5,'#c8d4ff','center',null);T('M = LJUD AV/PÅ',W-4,H-7,3.5,'#14213d','right',null);R(4,H-10,74,8,'#c8102e');T('SPONSRAT AV STÄLLEN',41,H-8,3,'#fff','center',null)}}}
 
 /* ---------- loop ---------- */
 setScene(Title());
