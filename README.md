@@ -4,7 +4,9 @@ Ett storybaserat 2D-arkadspel i webbläsaren om kompisgänget Gucci Gang. Du sty
 
 ## Spela
 
-Öppna `index.html` i en webbläsare. Spelet är en enda fil och kräver ingen installation.
+▶️ **Spela direkt i webbläsaren: https://dolken9.github.io/GG-game/**
+
+Du kan också öppna `index.html` lokalt i en webbläsare. Spelet är en enda fil och kräver ingen installation.
 
 **Kontroller:** piltangenter/WASD för att gå, Mellanslag/Enter = A, Esc = B och M för att stänga av eller sätta på ljudet. På mobil visas en styrknapp och A/B-knappar under skärmen.
 
