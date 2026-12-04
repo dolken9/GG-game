@@ -473,7 +473,6 @@ function drawBuilding(b,t,isT){const{x,w,h}=b,top=150-h,cx=dx(b);
   if(b.type==='club'){R(cx-26,146,52,1,'#c8102e');for(let i=-24;i<=24;i+=12)R(cx+i,140,1,8,'#b8a040')}
   if(b.type==='war'){R(x+10,top+10,14,10,'#3a3a3a');R(x+60,top+24,18,12,'#3a3a3a');R(x+w-12,top,12,8,'#aeb9c3');for(let i=0;i<6;i++)R(x+i*16,142,14,8,'#a8966a');ctx.globalAlpha=.4;circ(x+20+Math.sin(t)*4,top-8-((t*8)%20),6,'#888');ctx.globalAlpha=1;R(x+w-8,top-14,1,14,'#555');flagSE(x+w-7,top-14,9,6,t)}
   if(b.id==='hovsta')R(x+8,top+38,10,6,`hsl(${(t*120)%360},80%,60%)`);
-  if(b.id==='dogge'){R(x+12,top-16,2,16,'#555');R(x+w-14,top-16,2,16,'#555');R(x+4,top-34,w-8,18,'#c8102e');R(x+4,top-34,w-8,2,'#fff');T('STÄLLEN',cx,top-31,6,'#fff','center','#7a0a18');T('OLLES KLÄDMÄRKE',cx,top-23,3.2,'#ffd23f','center',null)}
   if(b.id==='sebbe'){R(x+w-14,top+10,10,7,'#f7d117');R(x+w-14,top+12,10,2,'#111');R(x+w-15,top+8,1,14,'#888')}
   R(cx-6,132,12,18,'#5a3a2a');R(cx-7,131,14,1,'#3a2418');R(cx-5,134,10,6,'#8fb3cc88');R(cx+3,142,1,2,'#d9b85c');R(cx-8,150,16,1,'#999');
   if(b.type!=='max'){const s=Math.min(6,(w-14)/(b.sign.length*1.05));const sy=b.type==='villa'?122:top+4;const bw=b.sign.length*s*1.05+8;R(cx-bw/2,sy-2,bw,s+4,'#263238');R(cx-bw/2,sy-2,bw,1,'#455a64');T(b.sign,cx,sy,s,isT?'#ffd23f':'#fff','center',null)}
