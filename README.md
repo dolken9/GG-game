@@ -14,7 +14,7 @@ Du kan också öppna `index.html` lokalt i en webbläsare. Spelet är en enda fi
 
 | # | Plats | Kompis | Minigame |
 |---|-------|--------|----------|
-| 1 | Hovsta | Olle | Fånga Cola och Kexchoklad från gamingstolen |
+| 1 | Granbergarvägen | Olle | Fånga Cola och Kexchoklad från gamingstolen |
 | 2 | Max | William | Slå ner bråkstakar, sen flyget till Mexiko |
 | 3 | Dogges lägenhet | Dogge | Häll vodka och läsk 50/50 |
 | 4 | Stora Örebro | Aben | Jaga nummer och hinn tillbaka till DJ-båset |

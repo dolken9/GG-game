@@ -332,7 +332,7 @@ function bgAby(t){room('#9a7a58','#8c8a86',96);for(let x=0;x<W;x+=12)R(x,0,1,92,
 /* ---------- locations / story ---------- */
 const BUILD=[
   {id:'home',x:16,w:84,h:92,col:'#c9b89a',sign:'GABBES',type:'apt',locs:[]},
-  {id:'hovsta',x:128,w:92,h:62,col:'#e3c36a',sign:'HOVSTA',type:'villa',locs:[0]},
+  {id:'hovsta',x:128,w:92,h:62,col:'#e3c36a',sign:'GRANBERGARVÄGEN',type:'villa',locs:[0]},
   {id:'max',x:248,w:94,h:54,col:'#f1ece4',sign:'MAX',type:'max',locs:[1]},
   {id:'dogge',x:370,w:82,h:96,col:'#a5543c',sign:'DOGGES',type:'apt',locs:[2]},
   {id:'stora',x:480,w:116,h:78,col:'#4a4048',sign:'STORA ÖREBRO',type:'club',locs:[3]},
@@ -346,7 +346,7 @@ const dx=b=>b.x+b.w/2;
 const TREES=[112,232,358,466,612,728,860,986,1108];
 
 const LOCS=[
- {place:'HOVSTA',who:'Olle',b:'hovsta',title:'OLLES GAMINGRUM',col:'#ffd23f',
+ {place:'GRANBERGARVÄGEN',who:'Olle',b:'hovsta',title:'OLLES GAMINGRUM',col:'#ffd23f',
   desc:'Olle kan inte pausa. Rulla hans gamingstol och fånga Cola och Kexchoklad. Undvik grönsakerna!',
   keys:[['LR','Rulla stolen']],goal:'Mål: 30 poäng',
   bg:t=>{bgOlle(t);olleChair(160);drawPerson(PEOPLE.olle,160,150,{t});olleSeat(160);drawPerson(PEOPLE.gabbe,228,152,{t,dir:-1})},
@@ -402,7 +402,7 @@ const LOCS=[
   intro:[['eva','Gabbe, tack och lov att du kom! Pojkarna är i källaren och det luktar... bensin.'],['per','Jag har gömt tändstickorna tre gånger. De hittar dem varje gång.'],['natte','Tjena! Natte heter jag. Chilla, vi ska bara grilla lite.'],['gabbe','I källaren?!'],['buffe','Det är ju kallt ute.'],['eva','Snälla Gabbe. Rädda källaren. Där står hela julmaten.']],
   outro:[['per','Källaren står kvar! ...mestadels.'],['natte','Okej okej. Vi grillar på balkongen nästa gång.'],['buffe','Vi har ingen balkong.'],['natte','Då får vi bygga en.'],['eva','Ut. Båda två.']]},
 ];
-const INTRO=[['gabbe','Fan vad tyst det är i lägenheten...'],['gabbe','Ingen har hörts av i gruppchatten på hela dagen. Det här duger inte.'],['gabbe','Dags att samla Gucci Gang. Första stopp: Olle i Hovsta.'],['sys','Gå med piltangenterna. Tryck upp eller A vid en dörr för att gå in.']];
+const INTRO=[['gabbe','Fan vad tyst det är i lägenheten...'],['gabbe','Ingen har hörts av i gruppchatten på hela dagen. Det här duger inte.'],['gabbe','Dags att samla Gucci Gang. Första stopp: Olle på Granbergarvägen.'],['sys','Gå med piltangenterna. Tryck upp eller A vid en dörr för att gå in.']];
 const END_A=[['gabbe','Hemma igen.'],['gabbe','Det är så tyst här.'],['gabbe','Förr var vi alltid tillsammans. Varje helg. Varje kväll.'],['gabbe','Nu har alla sina egna liv. William är i Mexiko, Calle och Buffe har barn...'],['gabbe','De gamla goda tiderna är över.'],['sys','*Någon ropar nerifrån gatan. Gabbe går ut.*']];
 const END_B=[['william','¡HOLA GABBE! Jag flög hem från Mexiko bara för det här!'],['calle','Kajsa och jag måste hem och byta Frejas blöja snart, men vi ville säga hej!'],['buffe','Samma här. Wilma säger att Elton äntligen sover.'],['olle','Jag har med mig en Cola till dig!'],['dogge','Raiden börjar åtta. Var inte sen.'],['sebbe','BRYNÄS FÖR ALLTID!'],['aben','Jag är fortfarande singel, om nån undrar.'],['rille','Jag med. Gruppchatten är mitt enda förhållande.'],['gabbe','Det är inte över. Det har bara ändrats lite.'],['gabbe','GUCCI GANG FÖR ALLTID!']];
 const LYR=['Yo, det är Gabbe på micken, ni vet vem fan jag är','Blond och tatuerad, varenda muskel är på riktigt här','Gucci Gang i Örebro, vi äger hela jävla stan','Olle svettas Coca Cola, William stack till Mexiko, fan','Dogge häller femtio-femtio, sen wipear han sin raid','Aben jagar nummer men går hem ensam, aj aj aj','Sebbe skriker på domarn, Fireball rakt i blodet','Rille krigar vid fronten, Calle LANar med Uffes jävla sladd','Buffe och hans polare med bensin, ring för fan brandkåren nu','Gucci Gang för alltid, och ni andra kan dra åt helvete!'];
@@ -436,7 +436,7 @@ const world={gx:60,cam:0,t:0,walk:false,dir:0,msg:'',msgT:0,near:null,
   update(dt){this.t+=dt;const v=(K.R?1:0)-(K.L?1:0);this.walk=!!v;if(v)this.dir=v;this.gx=clamp(this.gx+v*72*dt,10,WW-10);this.cam=clamp(this.gx-160,0,WW-W);this.msgT-=dt;
     const b=BUILD.find(b=>Math.abs(this.gx-dx(b))<11);this.near=b||null;
     if(b&&(P.U||P.A)){
-      if(b.id==='home'){if(prog>=9){sfx.blip();dialog(END_A,t=>bgHome(t,true),()=>setScene(Lineup()))}else{this.say(prog===0?'Gå åt höger mot Hovsta!':'Inte än. Gänget väntar!')}return}
+      if(b.id==='home'){if(prog>=9){sfx.blip();dialog(END_A,t=>bgHome(t,true),()=>setScene(Lineup()))}else{this.say(prog===0?'Gå åt höger mot Granbergarvägen!':'Inte än. Gänget väntar!')}return}
       if(b.locs.includes(prog)){sfx.blip();enter(prog,false);return}
       const done=b.locs.filter(i=>i<prog);if(done.length){sfx.blip();enter(Math.max(...done),true);return}
       this.say('Låst. Gå till '+(prog<9?LOCS[prog].place:'din lägenhet')+' först.');sfx.bad()}
