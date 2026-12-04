@@ -19,10 +19,10 @@ Du kan också öppna `index.html` lokalt i en webbläsare. Spelet är en enda fi
 | 3 | Dogges lägenhet | Dogge | Häll vodka och läsk 50/50 |
 | 4 | Stora Örebro | Aben | Jaga nummer och hinn tillbaka till DJ-båset |
 | 5 | Sebbes lägenhet | Sebbe | Fireball, Brynäs och domaren |
-| 6 | Krigszon | Rille | Håll linjen bakom sandsäckarna |
-| 7 | Helena & Uffes källare | Calle | Håll LAN:et vid liv |
+| 6 | Krigszon | Rille | Håll den svenska linjen mot ryska soldater |
+| 7 | Helena & Uffes källare | Calle + hela gänget | Kom ihåg Calles taktik i LAN-finalen |
 | 8 | Sebbes lägenhet | Gabbe | Rappa i takt |
-| 9 | Åby (Eva & Per) | Natte & Buffe | Rädda källaren från branden |
+| 9 | Åby (Eva & Per) | Buffe (och Natte) | Rädda källaren från branden |
 
 När alla platser är klara går Gabbe hem, och spelet slutar där.
 
