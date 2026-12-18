@@ -544,7 +544,7 @@ const world={x:5*TS+8,y:7*TS-2,dir:'D',moving:false,anim:0,t:0,msg:'',msgT:0,bum
     else if(vy&&!vx){for(const n of[-1,1]){const nx=this.x+n*Math.abs(vy);if(this.free(nx,this.y)&&this.free(nx,this.y+vy)){this.x=nx;moved=true;break}}}
     if(moved)this.anim+=dt*(K.B?13:8);else if(this.bumpT<=0){this.bumpT=.35;tone(90,.05,'square',.03)}},
   useDoor(b){if(b.id==='slott'){sfx.blip();this.go(()=>setScene(Museum()));return}
-    if(b.id==='home'){if(prog>=9){sfx.blip();this.go(()=>dialog(END_A,t=>bgHome(t,true),()=>setScene(Lineup())))}else this.say(prog===0?'Olle väntar på Granbergarvägen. Följ pilen!':'Inte än. Gänget väntar!');return}
+    if(b.id==='home'){if(prog>=9){sfx.blip();this.go(()=>dialog(END_A,t=>{bgHome(t,true);drawPerson(PEOPLE.gabbe,186,114,{t,s:1.7,dir:1})},()=>setScene(Lineup())))}else this.say(prog===0?'Olle väntar på Granbergarvägen. Följ pilen!':'Inte än. Gänget väntar!');return}
     if(b.locs.includes(prog)){sfx.blip();this.go(()=>enter(prog,false));return}
     const done=b.locs.filter(i=>i<prog);if(done.length){sfx.blip();this.go(()=>enter(Math.max(...done),true));return}
     this.say('Dörren är låst. Gå till '+(prog<9?LOCS[prog].place:'din lägenhet')+' först.');sfx.bad()},
@@ -895,7 +895,7 @@ function Credits(){let t=0;const L=['GUCCI GANG RETRO','','EN BERÄTTELSE OM','G
 /* ---------- title ---------- */
 function Title(){let t=0,sel=0;const crew=['gabbe','olle','william','dogge','aben','sebbe','rille','calle','buffe'];
   return{update(dt){t+=dt;const n=prog>0?2:1;if((P.U||P.D)&&n>1){sel=(sel+1)%n;sfx.blip()}
-      if(P.A&&t>.3){initAudio();sfx.coin();if(n===2&&sel===0){goWorld(prog>=1?LOCS[Math.min(prog,9)-1].b:'home')}else{prog=0;save();dialog(INTRO,t=>{bgHome(t,false);drawPerson(PEOPLE.gabbe,110,152,{t})},()=>goWorld('home'))}}},
+      if(P.A&&t>.3){initAudio();sfx.coin();if(n===2&&sel===0){goWorld(prog>=1?LOCS[Math.min(prog,9)-1].b:'home')}else{prog=0;save();dialog(INTRO,t=>{bgHome(t,false);drawPerson(PEOPLE.gabbe,186,114,{t,s:1.7,dir:-1})},()=>goWorld('home'))}}},
     draw(){sky(t,120);orebro(60,120,.3);hills(t*6,124);R(0,132,W,48,'#6aa84f');for(let i=0;i<40;i++)R((i*53)%W,136+(i*29)%40,2,1,'#4f8a3a');R(0,158,W,14,'#c9b48a');R(0,158,W,1,'#a8946a');
       logo(160,16,16);
       crew.forEach((k,i)=>{const x=((i*36+t*22)%340)-10;drawPerson(PEOPLE[k],x,168,{t:t+i,walk:1,dir:1})});
