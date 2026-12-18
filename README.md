@@ -1,6 +1,6 @@
 # GG-game – Gucci Gang Retro
 
-Ett storybaserat 2D-arkadspel i webbläsaren om kompisgänget Gucci Gang. Du styr Gabbe genom Örebro och besöker gänget på nio platser. Varje plats har ett eget minigame.
+Ett storybaserat 2D-spel i webbläsaren om kompisgänget Gucci Gang. Du går runt med Gabbe i ett Örebro sett snett ovanifrån (i stil med gamla DS-rollspel) och besöker gänget på nio platser. Varje plats har ett eget minigame.
 
 ## Spela
 
@@ -8,7 +8,7 @@ Ett storybaserat 2D-arkadspel i webbläsaren om kompisgänget Gucci Gang. Du sty
 
 Du kan också öppna `index.html` lokalt i en webbläsare. Spelet är en enda fil och kräver ingen installation.
 
-**Kontroller:** piltangenter/WASD för att gå, Mellanslag/Enter = A, Esc = B och M för att stänga av eller sätta på ljudet. På mobil visas en styrknapp och A/B-knappar under skärmen.
+**Kontroller:** piltangenter/WASD för att gå upp, ner, vänster och höger, Mellanslag/Enter = A (läs skyltar), håll Esc/X = B för att springa och M för att stänga av eller sätta på ljudet. Gå in genom en dörr för att starta en plats. På mobil visas en styrknapp och A/B-knappar under skärmen.
 
 ## Platser
 
