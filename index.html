@@ -587,12 +587,13 @@ const MART=[
 const MPAINT={};
 MART.forEach((a,i)=>{a.n=i+1;a.img=new Image();a.img.src='museum/'+a.f+'.jpg';MPAINT[a.k]=a});
 function mkCanvas(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');fn(g,w,h);return c}
-const WALLT=mkCanvas(64,64,(g)=>{g.fillStyle='#efe6d4';g.fillRect(0,0,64,64);g.fillStyle='#e6dcc6';for(let x=0;x<64;x+=16)g.fillRect(x,0,1,40);g.fillStyle='#8a2a32';g.fillRect(0,40,64,20);g.fillStyle='#a8343e';g.fillRect(0,40,64,2);g.fillStyle='#d4b25a';g.fillRect(0,38,64,2);g.fillStyle='#5a3a2a';g.fillRect(0,60,64,4)});
+const WALLT=mkCanvas(64,64,(g)=>{g.fillStyle='#efe6d4';g.fillRect(0,0,64,64);g.fillStyle='#8a2a32';g.fillRect(0,40,64,20);g.fillStyle='#a8343e';g.fillRect(0,40,64,2);g.fillStyle='#d4b25a';g.fillRect(0,38,64,2);g.fillStyle='#5a3a2a';g.fillRect(0,60,64,4)});
 const DOORT=mkCanvas(64,64,(g)=>{g.fillStyle='#efe6d4';g.fillRect(0,0,64,64);g.fillStyle='#6b4a2a';g.fillRect(6,8,52,56);g.fillStyle='#8a6038';g.fillRect(10,12,20,48);g.fillRect(34,12,20,48);g.fillStyle='#d4b25a';g.fillRect(28,36,2,4);g.fillRect(34,36,2,4);g.fillStyle='#2f9e44';g.fillRect(18,0,28,7);g.fillStyle='#fff';g.font='bold 6px monospace';g.textAlign='center';g.fillText('UTGÅNG',32,6)});
 const BANNER={n:0,t:'Välkommen till Gucci Gang-museet',w:.82,img:mkCanvas(240,190,(g,w,h)=>{g.fillStyle='#1f2a52';g.fillRect(0,0,w,h);g.strokeStyle='#d4b25a';g.lineWidth=6;g.strokeRect(8,8,w-16,h-16);
   const gr=g.createLinearGradient(0,40,0,80);PRIDE.forEach((c,i)=>{gr.addColorStop(i/6,c);gr.addColorStop((i+1)/6-.001,c)});g.font='bold 30px monospace';g.textAlign='center';g.fillStyle=gr;g.fillText('GUCCI GANG',w/2,74);
   g.fillStyle='#fff';g.font='bold 20px monospace';g.fillText('MUSEUM',w/2,108);g.font='12px monospace';g.fillStyle='#e6ecff';g.fillText('Fri entré. Alltid öppet.',w/2,140);g.fillText('Rör inte konsten.',w/2,158)})};
 MPAINT['5,6,S']=BANNER;
+const MOFF=document.createElement('canvas');MOFF.width=640;MOFF.height=360;const MOC=MOFF.getContext('2d');
 function Museum(){const s={x:6,y:8.6,a:-Math.PI/2,t:0,bob:0,fade:.4,out:null,stepT:0};
   const cell=(x,y)=>{const r=MROWS[Math.floor(y)];return r?r[Math.floor(x)]||'#':'#'};
   const solid=(x,y)=>cell(x,y)!=='.';
@@ -612,22 +613,22 @@ function Museum(){const s={x:6,y:8.6,a:-Math.PI/2,t:0,bob:0,fade:.4,out:null,ste
         if(cell(nx+Math.cos(s.a)*r,ny+Math.sin(s.a)*r)==='D'){leave();return}
         if(!solid(nx+.2,s.y)&&!solid(nx-.2,s.y))s.x=nx;if(!solid(s.x,ny+.2)&&!solid(s.x,ny-.2))s.y=ny;
         s.bob+=dt*9;s.stepT-=dt;if(s.stepT<=0){s.stepT=.38;tone(110,.04,'triangle',.03)}}},
-    draw(){const hz=92+Math.sin(s.bob)*1.5,dx=Math.cos(s.a),dy=Math.sin(s.a),px=-dy*.66,py=dx*.66;
-      let g=ctx.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#cfc6b4');g.addColorStop(1,'#f2ece0');ctx.fillStyle=g;ctx.fillRect(0,0,W,hz);
-      g=ctx.createLinearGradient(0,hz,0,H);g.addColorStop(0,'#6b4630');g.addColorStop(1,'#b07a4e');ctx.fillStyle=g;ctx.fillRect(0,hz,W,H-hz);
-      for(let i=1;i<8;i++){const y=hz+(H-hz)*(i*i)/64;R(0,y,W,1,'#00000018')}
-      ctx.save();ctx.globalAlpha=.25;ctx.fillStyle='#8a2a32';ctx.beginPath();ctx.moveTo(W/2-6,hz);ctx.lineTo(W/2+6,hz);ctx.lineTo(W/2+110,H);ctx.lineTo(W/2-110,H);ctx.fill();ctx.restore();
+    draw(){const RW=MOFF.width,RH=MOFF.height,oc=MOC,hz=Math.round(RH/2+Math.sin(s.bob)*3),dx=Math.cos(s.a),dy=Math.sin(s.a),px=-dy*.66,py=dx*.66;
+      oc.imageSmoothingEnabled=false;
+      let g=oc.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#cfc6b4');g.addColorStop(1,'#f2ece0');oc.fillStyle=g;oc.fillRect(0,0,RW,hz);
+      g=oc.createLinearGradient(0,hz,0,RH);g.addColorStop(0,'#6b4630');g.addColorStop(1,'#b07a4e');oc.fillStyle=g;oc.fillRect(0,hz,RW,RH-hz);
       let center=null;
-      for(let x=0;x<W;x++){const cx=2*x/W-1,h=cast(dx+px*cx,dy+py*cx);const lh=H/h.perp,top=hz-lh/2;
-        ctx.drawImage(h.c==='D'?DOORT:WALLT,Math.min(63,Math.floor(h.u*64)),0,1,64,x,top,1,lh);
+      for(let x=0;x<RW;x++){const cx=2*x/RW-1,h=cast(dx+px*cx,dy+py*cx);const lh=Math.round(RH/h.perp),top=Math.round(hz-lh/2);
+        oc.drawImage(h.c==='D'?DOORT:WALLT,Math.min(63,Math.floor(h.u*64)),0,1,64,x,top,1,lh);
         const pnt=h.c==='#'&&MPAINT[h.mx+','+h.my+','+h.face];
         if(pnt){const img=pnt.img,iw=img.naturalWidth||img.width||0,ih=img.naturalHeight||img.height||1,ok=iw>0&&img.complete!==false,asp=ok?iw/ih:.75;const pw=pnt.w||Math.min(.86,.58*asp),u0=.5-pw/2,u1=.5+pw/2,v0=.14,v1=.72,f=.03;
-          if(h.u>u0-f&&h.u<u1+f){ctx.fillStyle=h.u<u0-f*.4||h.u>u1+f*.4?'#9a7a2a':'#d4b25a';ctx.fillRect(x,top+lh*(v0-f*1.3),1,lh*(v1-v0+f*2.6))}
-          if(h.u>=u0&&h.u<=u1){if(ok)ctx.drawImage(img,Math.min(iw-1,Math.floor((h.u-u0)/pw*iw)),0,1,ih,x,top+lh*v0,1,lh*(v1-v0));else{ctx.fillStyle='#888';ctx.fillRect(x,top+lh*v0,1,lh*(v1-v0))}}
-          if(pnt.n&&h.u>.42&&h.u<.58){ctx.fillStyle='#c9a24a';ctx.fillRect(x,top+lh*.78,1,lh*.05)}}
-        const sh=(h.side?.12:0)+Math.min(.55,h.perp*.055);if(sh>0){ctx.fillStyle=`rgba(30,22,30,${sh})`;ctx.fillRect(x,top,1,lh)}
-        if(x===W/2)center={h,pnt}}
-      R(W/2-1,hz-1,2,2,'#ffffff88');
+          const fy=Math.round(top+lh*(v0-f*1.3)),fh=Math.round(lh*(v1-v0+f*2.6)),iy=Math.round(top+lh*v0),ih2=Math.round(lh*(v1-v0));
+          if(h.u>u0-f&&h.u<u1+f){oc.fillStyle=h.u<u0-f*.4||h.u>u1+f*.4?'#9a7a2a':'#d4b25a';oc.fillRect(x,fy,1,fh)}
+          if(h.u>=u0&&h.u<=u1){if(ok)oc.drawImage(img,Math.min(iw-1,Math.floor((h.u-u0)/pw*iw)),0,1,ih,x,iy,1,ih2);else{oc.fillStyle='#888';oc.fillRect(x,iy,1,ih2)}}
+          if(pnt.n&&h.u>.42&&h.u<.58){oc.fillStyle='#c9a24a';oc.fillRect(x,Math.round(top+lh*.78),1,Math.max(1,Math.round(lh*.05)))}}
+        const sh=Math.min(.45,h.perp*.045)+(h.side?.06:0);if(sh>0){oc.fillStyle=`rgba(30,22,30,${sh.toFixed(2)})`;oc.fillRect(x,top,1,lh)}
+        if(x===RW/2)center={h,pnt}}
+      ctx.imageSmoothingEnabled=true;ctx.drawImage(MOFF,0,0,W,H);ctx.imageSmoothingEnabled=false;
       R(0,0,W,16,'rgba(255,255,255,.88)');R(0,16,W,1,'#14213d33');logo(40,4,5,false);T('MUSEET',74,5.5,4.5,'#14213d','left',null);T('B: GÅ UT',W-4,5.5,4.5,'#14213d','right',null);
       if(center&&center.pnt&&center.h.perp<2.8){const p=center.pnt;dsBox(40,H-40,240,34,'#9a7a2a');if(p.n){T('NR '+p.n+' · UR GUCCI GANG-SAMLINGEN',160,H-34,3.8,'#8a6a20','center',null);T(p.t,160,H-24,Math.min(6.5,226/(p.t.length*1.02)),'#262838','center',null)}else{T(p.t,160,H-30,5,'#262838','center',null);T('Gå runt och titta. Utgången är bakom dig.',160,H-20,4,'#4a5a8a','center',null)}}
       else if(center&&center.h.c==='D'&&center.h.perp<2.2){dsBox(80,H-30,160,24);T('Gå fram för att gå ut',160,H-21,5,'#262838','center',null)}
