@@ -583,6 +583,11 @@ const MART=[
   {f:'dogge-farsatacklare',t:'Dogge farsatacklare',k:'11,5,W'},
   {f:'ed-sheeran-eller-micheal-jackson',t:'Ed Sheeran eller Micheal Jackson',k:'11,8,W'},
   {f:'tva-goats',t:'Två Goats',k:'5,3,S'},
+  {f:'vart-fan-ar-rille',t:'Vart fan är Rille?',k:'6,3,S'},
+  {f:'natte',t:'Natte',k:'5,6,N'},
+  {f:'minirille',t:'MiniRille',k:'6,6,S'},
+  {f:'calle-ar-stark',t:'Calle är stark',k:'6,6,N'},
+  {f:'bra-dar-buffe',t:'Bra där Buffe',k:'7,0,S'},
 ];
 const MPAINT={};
 MART.forEach((a,i)=>{a.n=i+1;a.img=new Image();a.img.src='museum/'+a.f+'.jpg';MPAINT[a.k]=a});
@@ -594,7 +599,7 @@ const BANNER={n:0,t:'Välkommen till Gucci Gang-museet',w:.82,img:mkCanvas(240,1
   g.fillStyle='#fff';g.font='bold 20px monospace';g.fillText('MUSEUM',w/2,108);g.font='12px monospace';g.fillStyle='#e6ecff';g.fillText('Fri entré. Alltid öppet.',w/2,140);g.fillText('Rör inte konsten.',w/2,158)})};
 MPAINT['5,6,S']=BANNER;
 const MOFF=document.createElement('canvas');MOFF.width=640;MOFF.height=360;const MOC=MOFF.getContext('2d');
-function Museum(){const s={x:6,y:8.6,a:-Math.PI/2,t:0,bob:0,fade:.4,out:null,stepT:0};
+function Museum(o={}){const s={x:o.x||6,y:o.y||8.6,a:o.a!=null?o.a:-Math.PI/2,t:0,bob:0,fade:.4,out:null,stepT:0};
   const cell=(x,y)=>{const r=MROWS[Math.floor(y)];return r?r[Math.floor(x)]||'#':'#'};
   const solid=(x,y)=>cell(x,y)!=='.';
   const leave=()=>{if(!s.out){s.out={t:0};sfx.blip()}};
@@ -909,7 +914,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   for(const k in P)P[k]=0;requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 if(document.fonts&&document.fonts.load)document.fonts.load('8px "Press Start 2P"').catch(()=>{});
-window.__GG={Museum:()=>Museum(),reach(){const seen=new Set(['5,6']),q=[[5,6]];while(q.length){const[x,y]=q.shift();for(const[a,b]of Object.values(DIRV)){const nx=x+a,ny=y+b,k=nx+','+ny;if(!seen.has(k)&&walkable(nx,ny)){seen.add(k);q.push([nx,ny])}}}return BUILD.map(b=>b.id+':'+seen.has(b.door[0]+','+(b.door[1]+1))).join(' ')+' signs:'+Object.keys(SIGNS).map(k=>{const[x,y]=k.split(',').map(Number);return Object.values(DIRV).some(([a,b])=>seen.has((x+a)+','+(y+b)))}).join(',')},get scene(){return scene},setScene,LOCS,GameWrap,world,K,P,Title,Lineup,Credits,PlaneScene,goWorld,set prog(v){prog=v},get prog(){return prog}};
+window.__GG={Museum:o=>Museum(o),reach(){const seen=new Set(['5,6']),q=[[5,6]];while(q.length){const[x,y]=q.shift();for(const[a,b]of Object.values(DIRV)){const nx=x+a,ny=y+b,k=nx+','+ny;if(!seen.has(k)&&walkable(nx,ny)){seen.add(k);q.push([nx,ny])}}}return BUILD.map(b=>b.id+':'+seen.has(b.door[0]+','+(b.door[1]+1))).join(' ')+' signs:'+Object.keys(SIGNS).map(k=>{const[x,y]=k.split(',').map(Number);return Object.values(DIRV).some(([a,b])=>seen.has((x+a)+','+(y+b)))}).join(',')},get scene(){return scene},setScene,LOCS,GameWrap,world,K,P,Title,Lineup,Credits,PlaneScene,goWorld,set prog(v){prog=v},get prog(){return prog}};
 }
 </script>
 </body>
