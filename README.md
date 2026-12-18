@@ -24,6 +24,8 @@ Du kan också öppna `index.html` lokalt i en webbläsare. Spelet är en enda fi
 | 8 | Sebbes lägenhet | Gabbe | Rappa i takt |
 | 9 | Åby (Eva & Per) | Buffe (och Natte) | Rädda källaren från branden |
 
+**Museet:** Slottet på ön är Gucci Gang-museet. Det är alltid öppet, och inne går man runt i förstapersonsvy och tittar på bilderna i mappen `museum/`.
+
 När alla platser är klara går Gabbe hem, och spelet slutar där.
 
 Spelet sparar hur långt du har kommit i webbläsaren.
